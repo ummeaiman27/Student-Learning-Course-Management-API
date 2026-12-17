@@ -1,0 +1,213 @@
+
+import Course from "../models/Course.js";
+import Lesson from "../models/Lesson.js";
+import Enrollment from "../models/Enrollment.js";
+
+// Create course
+export const createCourse = async (courseData, instructorId) => {
+  const { title, description } = courseData;
+
+  const course = await Course.create({
+    title,
+    description,
+    instructorId
+  });
+
+  return course;
+};
+
+// Get all courses with pagination, filtering and sorting
+export const getAllCourses = async (user, query = {}) => {
+  const page = Math.max(1, parseInt(query.page, 10) || 1);
+  const limit = Math.min(50, Math.max(1, parseInt(query.limit, 10) || 10));
+  const skip = (page - 1) * limit;
+
+  const filter = {};
+
+  // Students can only see published courses
+  if (user.role === "student") {
+    filter.isPublished = true;
+  } else if (query.isPublished !== undefined) {
+    if (query.isPublished === "true") {
+      filter.isPublished = true;
+    } else if (query.isPublished === "false") {
+      filter.isPublished = false;
+    }
+  }
+
+  // Search courses by title
+  if (query.search) {
+    filter.title = {
+      $regex: query.search,
+      $options: "i"
+    };
+  }
+
+  // Sorting
+  const allowedSortFields = ["createdAt", "updatedAt", "title"];
+  const sortBy = allowedSortFields.includes(query.sortBy)
+    ? query.sortBy
+    : "createdAt";
+
+  const sortOrder = query.order === "asc" ? 1 : -1;
+
+  const totalCourses = await Course.countDocuments(filter);
+
+  const courses = await Course.find(filter)
+    .populate("instructorId", "name email")
+    .sort({ [sortBy]: sortOrder })
+    .skip(skip)
+    .limit(limit);
+
+  return {
+    courses,
+    pagination: {
+      totalCourses,
+      currentPage: page,
+      totalPages: Math.ceil(totalCourses / limit),
+      limit
+    }
+  };
+};
+
+// Get course by ID
+export const getCourseById = async (courseId) => {
+  const course = await Course.findById(courseId)
+    .populate("instructorId", "name email");
+
+  if (!course) {
+    const error = new Error("Course not found");
+    error.statusCode = 404;
+    error.code = "COURSE_NOT_FOUND";
+    throw error;
+  }
+
+  return course;
+};
+
+// Update course
+export const updateCourse = async (courseId, updateData, instructorId) => {
+  const course = await Course.findById(courseId);
+
+  if (!course) {
+    const error = new Error("Course not found");
+    error.statusCode = 404;
+    error.code = "COURSE_NOT_FOUND";
+    throw error;
+  }
+
+  if (course.instructorId.toString() !== instructorId.toString()) {
+    const error = new Error("You are not the owner of this course");
+    error.statusCode = 403;
+    error.code = "FORBIDDEN";
+    throw error;
+  }
+
+  const allowedFields = ["title", "description", "isPublished"];
+
+  for (const field of allowedFields) {
+    if (updateData[field] !== undefined) {
+      course[field] = updateData[field];
+    }
+  }
+
+  await course.save();
+
+  return course;
+};
+
+// Delete course
+export const deleteCourse = async (courseId, instructorId) => {
+  const course = await Course.findById(courseId);
+
+  if (!course) {
+    const error = new Error("Course not found");
+    error.statusCode = 404;
+    error.code = "COURSE_NOT_FOUND";
+    throw error;
+  }
+
+  if (course.instructorId.toString() !== instructorId.toString()) {
+    const error = new Error("You are not the owner of this course");
+    error.statusCode = 403;
+    error.code = "FORBIDDEN";
+    throw error;
+  }
+
+  await course.deleteOne();
+
+  return course;
+};
+
+// Create lesson
+export const createLesson = async (courseId, lessonData, instructorId) => {
+  const course = await Course.findById(courseId);
+
+  if (!course) {
+    const error = new Error("Course not found");
+    error.statusCode = 404;
+    error.code = "COURSE_NOT_FOUND";
+    throw error;
+  }
+
+  if (course.instructorId.toString() !== instructorId.toString()) {
+    const error = new Error("You are not the owner of this course");
+    error.statusCode = 403;
+    error.code = "FORBIDDEN";
+    throw error;
+  }
+
+  const { title, content, order } = lessonData;
+
+  const lesson = await Lesson.create({
+    courseId,
+    title,
+    content,
+    order
+  });
+
+  return lesson;
+};
+
+// Get lessons by course
+export const getLessonsByCourse = async (courseId, user) => {
+  const course = await Course.findById(courseId);
+
+  if (!course) {
+    const error = new Error("Course not found");
+    error.statusCode = 404;
+    error.code = "COURSE_NOT_FOUND";
+    throw error;
+  }
+
+  const isOwner =
+    user.role === "instructor" &&
+    course.instructorId.toString() === user._id.toString();
+
+  const isStudent = user.role === "student";
+
+  if (!isOwner && !isStudent) {
+    const error = new Error("You are not authorized to access these lessons");
+    error.statusCode = 403;
+    error.code = "FORBIDDEN";
+    throw error;
+  }
+
+  if (isStudent) {
+    const enrollment = await Enrollment.findOne({
+      studentId: user._id,
+      courseId
+    });
+
+    if (!enrollment) {
+      const error = new Error("You are not enrolled in this course");
+      error.statusCode = 403;
+      error.code = "NOT_ENROLLED";
+      throw error;
+    }
+  }
+
+  const lessons = await Lesson.find({ courseId }).sort({ order: 1 });
+
+  return lessons;
+};

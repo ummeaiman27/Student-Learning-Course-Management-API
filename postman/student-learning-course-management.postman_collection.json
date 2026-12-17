@@ -1,0 +1,1481 @@
+{
+  "info": {
+    "_postman_id": "12015ae6-0c4b-498e-bf8d-d139c06b5d69",
+    "name": "student-learning-course-management",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60845315"
+  },
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Create user",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Rahul Student\",\r\n  \"email\": \"rahul@gmail.com\",\r\n  \"password\": \"Rahul@123\",\r\n  \"role\": \"student\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/users",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "users"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"name\": \"Rahul Student\",\r\n  \"email\": \"rahul@gmail.com\",\r\n  \"password\": \"Rahul@123\",\r\n  \"role\": \"student\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:5000/api/users",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "api",
+                    "users"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "264"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"108-aTAZ/MhaemvKqbpZhT2hbJNJ03s\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 17 Dec 2026 10:43:42 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"User created successfully\",\n  \"data\": {\n    \"name\": \"Rahul Student\",\n    \"email\": \"rahul@gmail.com\",\n    \"role\": \"student\",\n    \"isActive\": true,\n    \"_id\": \"6b23bcdef85f6af6ca39fae0\",\n    \"createdAt\": \"2026-12-17T10:43:42.318Z\",\n    \"updatedAt\": \"2026-12-17T10:43:42.318Z\",\n    \"__v\": 0\n  }\n}"
+            },
+            {
+              "name": "User already exists",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"name\": \"Rahul Student\",\r\n  \"email\": \"rahul@gmail.com\",\r\n  \"password\": \"Rahul@123\",\r\n  \"role\": \"student\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:5000/api/users",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "api",
+                    "users"
+                  ]
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "83"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"53-3Tir8uejwtqhRA9lfIK6prEuSIk\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 17 Dec 2026 10:45:42 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"User already exists\",\n  \"error\": {\n    \"code\": \"INTERNAL_ERROR\"\n  }\n}"
+            },
+            {
+              "name": "validation failed",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"name\": \"Rahul Student\",\r\n  \"password\": \"Rahul@123\",\r\n  \"role\": \"student\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:5000/api/users",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "api",
+                    "users"
+                  ]
+                }
+              },
+              "status": "Internal Server Error",
+              "code": 500,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "120"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"78-f7HRApLyeJ5wBxTkCg7rE6lGr90\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 17 Dec 2026 10:46:39 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"User validation failed: email: Path `email` is required.\",\n  \"error\": {\n    \"code\": \"INTERNAL_ERROR\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get all users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": [
+            {
+              "name": "Users fetched successfully",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5000/api/users",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "api",
+                    "users"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "5454"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"154e-3jaKOvXcPL7pYIJ6SnCXT5kxOPU\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 17 Dec 2026 10:51:20 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Users fetched successfully\",\n  \"data\": [\n    {\n      \"role\": \"student\",\n      \"isActive\": true,\n      \"_id\": \"6aa7cdb1af6c72e0ec047ada\",\n      \"name\": \"ash\",\n      \"email\": \"ash@gmail.com\",\n      \"age\": 20,\n      \"__v\": 0\n    },\n    {\n      \"role\": \"student\",\n      \"isActive\": true,\n      \"_id\": \"6aa7ce48af6c72e0ec047add\",\n      \"name\": \"ash\",\n      \"email\": \"ash2@gmail.com\",\n      \"age\": 21,\n      \"__v\": 0\n    },\n    {\n      \"role\": \"student\",\n      \"isActive\": true,\n      \"_id\": \"6abf91bdd04191853de6f613\",\n      \"name\": \"John Doe\",\n      \"email\": \"john@example.com\",\n      \"age\": 20,\n      \"__v\": 0\n    },\n    {\n      \"role\": \"student\",\n      \"isActive\": true,\n      \"_id\": \"6abf91fbd04191853de6f616\",\n      \"name\": \" Doe\",\n      \"email\": \"doe@example.com\",\n      \"age\": 20,\n      \"__v\": 0\n    },\n    {\n      \"role\": \"student\",\n      \"isActive\": true,\n      \"_id\": \"6ac4957dfe10b90d15c43d5c\",\n      \"name\": \"miss ahmed\",\n      \"email\": \"ahmed06@gmail.com\",\n      \"age\": 22,\n      \"__v\": 0\n    },\n    {\n      \"role\": \"student\",\n      \"_id\": \"6ac497c6e83dfd4e0c3f24f1\",\n      \"name\": \"ahmed aiman\",\n      \"email\": \"aiman12@gmail.com\",\n      \"age\": 21,\n      \"isActive\": true,\n      \"isDeleted\": false,\n      \"createdAt\": \"2026-10-06T06:40:06.445Z\",\n      \"__v\": 0\n    },\n    {\n      \"role\": \"student\",\n      \"_id\": \"6ac499b0c24ae9b8cae6cd29\",\n      \"name\": \"aisha\",\n      \"email\": \"aisha12@gmail.com\",\n      \"age\": 17,\n      \"isActive\": true,\n      \"isDeleted\": false,\n      \"createdAt\": \"2026-10-06T06:48:16.009Z\",\n      \"__v\": 0\n    },\n    {\n      \"role\": \"student\",\n      \"_id\": \"6ac49a27b4d135e3c91cce59\",\n      \"name\": \"liba\",\n      \"email\": \"liba12@gmail.com\",\n      \"age\": 17,\n      \"isActive\": true,\n      \"isDeleted\": false,\n      \"createdAt\": \"2026-10-06T06:50:16.003Z\",\n      \"__v\": 0\n    },\n    {\n      \"role\": \"student\",\n      \"_id\": \"6ac49d0bd46f05f20072d7d1\",\n      \"name\": \"Rafey Aziz\",\n      \"email\": \"rafeyaziz@gmail.com\",\n      \"age\": 19,\n      \"isActive\": true,\n      \"isDeleted\": false,\n      \"createdAt\": \"2026-10-06T07:02:35.690Z\",\n      \"__v\": 0\n    },\n    {\n      \"role\": \"student\",\n      \"_id\": \"6ac6258e38091f51c00b1bd8\",\n      \"name\": \"wakeel ahmed\",\n      \"email\": \"wakeel@gmail.com\",\n      \"age\": 25,\n      \"isActive\": true,\n      \"isDeleted\": false,\n      \"createdAt\": \"2026-10-07T10:57:18.365Z\",\n      \"__v\": 0\n    },\n    {\n      \"role\": \"student\",\n      \"_id\": \"6ac629b938091f51c00b1bd9\",\n      \"name\": \"Mohin Sheikh\",\n      \"email\": \"abcd@gmail.com\",\n      \"age\": 29,\n      \"isActive\": true,\n      \"isDeleted\": false,\n      \"createdAt\": \"2026-10-07T11:15:05.671Z\",\n      \"__v\": 0\n    },\n    {\n      \"role\": \"student\",\n      \"_id\": \"6ac8c24293dad57c73d548a0\",\n      \"name\": \"Test User\",\n      \"email\": \"test@example.com\",\n      \"age\": 25,\n      \"isActive\": true,\n      \"isDeleted\": false,\n      \"createdAt\": \"2026-10-09T10:30:26.149Z\",\n      \"__v\": 0\n    },\n    {\n      \"role\": \"student\",\n      \"_id\": \"6adf24d46cf956d93488b768\",\n      \"name\": \"iphone duo\",\n      \"email\": \"iphone@gmail.com\",\n      \"isActive\": true,\n      \"isDeleted\": false,\n      \"createdAt\": \"2026-10-26T10:00:52.463Z\",\n      \"__v\": 0\n    },\n    {\n      \"role\": \"student\",\n      \"_id\": \"6adf453a316da7913e4ab96d\",\n      \"name\": \"Taniya\",\n      \"email\": \"taniya@gmail.com\",\n      \"isActive\": true,\n      \"createdAt\": \"2026-10-26T12:19:06.406Z\",\n      \"updatedAt\": \"2026-10-26T12:19:06.406Z\",\n      \"__v\": 0\n    },\n    {\n      \"role\": \"student\",\n      \"_id\": \"6adfa2d9d96b2c8c227733a1\",\n      \"name\": \"Ayesha\",\n      \"email\": \"ayesha@gmail.com\",\n      \"isActive\": true,\n      \"createdAt\": \"2026-10-26T18:58:33.599Z\",\n      \"updatedAt\": \"2026-10-26T18:58:33.599Z\",\n      \"__v\": 0\n    },\n    {\n      \"role\": \"student\",\n      \"_id\": \"6adfa6b5480ed8ebbb7b6431\",\n      \"name\": \"Ayesha Test\",\n      \"email\": \"ayesha.test2026@gmail.com\",\n      \"isActive\": true,\n      \"createdAt\": \"2026-10-26T19:15:01.253Z\",\n      \"updatedAt\": \"2026-10-26T19:15:01.253Z\",\n      \"__v\": 0\n    },\n    {\n      \"role\": \"student\",\n      \"_id\": \"6ae068938fa207bc4fdd3242\",\n      \"name\": \"Rahul\",\n      \"email\": \"rahul@example.com\",\n      \"isActive\": true,\n      \"createdAt\": \"2026-10-27T09:02:11.235Z\",\n      \"updatedAt\": \"2026-10-27T09:02:11.235Z\",\n      \"__v\": 0\n    },\n    {\n      \"role\": \"student\",\n      \"_id\": \"6ae07721458d8c416508169f\",\n      \"name\": \"mohin sheikh\",\n      \"email\": \"mohin@gmail.com\",\n      \"isActive\": true,\n      \"createdAt\": \"2026-10-27T10:04:17.697Z\",\n      \"updatedAt\": \"2026-10-27T10:06:57.796Z\",\n      \"__v\": 0\n    },\n    {\n      \"role\": \"student\",\n      \"_id\": \"6ae0888f2daf690e32e3a9ba\",\n      \"name\": \"ummeaiman\",\n      \"email\": \"ummeaiman@gmail.com\",\n      \"isActive\": true,\n      \"createdAt\": \"2026-10-27T11:18:39.449Z\",\n      \"updatedAt\": \"2026-10-27T11:18:39.449Z\",\n      \"__v\": 0\n    },\n    {\n      \"role\": \"student\",\n      \"_id\": \"6ae1a545474792f0f2bd9965\",\n      \"name\": \"abubakar\",\n      \"email\": \"abubakar@gmail.com\",\n      \"isActive\": true,\n      \"createdAt\": \"2026-10-28T07:33:25.637Z\",\n      \"updatedAt\": \"2026-10-28T07:33:25.637Z\",\n      \"__v\": 0\n    },\n    {\n      \"role\": \"student\",\n      \"_id\": \"6ae1ab7f4d2601eec99ce6e4\",\n      \"name\": \"tina sharma\",\n      \"email\": \"tina@gmail.com\",\n      \"isActive\": true,\n      \"createdAt\": \"2026-10-28T07:59:59.450Z\",\n      \"updatedAt\": \"2026-10-28T07:59:59.450Z\",\n      \"__v\": 0\n    },\n    {\n      \"_id\": \"6b193c74a1deb01531490528\",\n      \"name\": \"Instructor Two\",\n      \"email\": \"instructor2@example.com\",\n      \"role\": \"instructor\",\n      \"isActive\": true,\n      \"createdAt\": \"2026-12-09T11:33:08.667Z\",\n      \"updatedAt\": \"2026-12-09T11:33:08.667Z\",\n      \"__v\": 0\n    },\n    {\n      \"_id\": \"6b193c74a1deb01531490527\",\n      \"name\": \"Instructor One\",\n      \"email\": \"instructor1@example.com\",\n      \"role\": \"instructor\",\n      \"isActive\": true,\n      \"createdAt\": \"2026-12-09T11:33:08.666Z\",\n      \"updatedAt\": \"2026-12-09T11:33:08.666Z\",\n      \"__v\": 0\n    },\n    {\n      \"_id\": \"6b193c74a1deb01531490529\",\n      \"name\": \"Student One\",\n      \"email\": \"student1@example.com\",\n      \"role\": \"student\",\n      \"isActive\": true,\n      \"createdAt\": \"2026-12-09T11:33:08.667Z\",\n      \"updatedAt\": \"2026-12-09T11:33:08.667Z\",\n      \"__v\": 0\n    },\n    {\n      \"_id\": \"6b193c74a1deb0153149052a\",\n      \"name\": \"Student Two\",\n      \"email\": \"student2@example.com\",\n      \"role\": \"student\",\n      \"isActive\": true,\n      \"createdAt\": \"2026-12-09T11:33:08.667Z\",\n      \"updatedAt\": \"2026-12-09T11:33:08.667Z\",\n      \"__v\": 0\n    },\n    {\n      \"_id\": \"6b1a808b973d915a37d5e61f\",\n      \"name\": \"Test Student\",\n      \"email\": \"teststudent@example.com\",\n      \"role\": \"student\",\n      \"isActive\": true,\n      \"createdAt\": \"2026-12-10T10:35:55.613Z\",\n      \"updatedAt\": \"2026-12-10T10:35:55.613Z\",\n      \"__v\": 0\n    },\n    {\n      \"_id\": \"6b1d2f1a273494ab19bc6fc7\",\n      \"name\": \"xyz\",\n      \"email\": \"xyz2@gmail.com\",\n      \"role\": \"student\",\n      \"isActive\": true,\n      \"createdAt\": \"2026-12-12T11:25:14.546Z\",\n      \"updatedAt\": \"2026-12-12T11:25:14.546Z\",\n      \"__v\": 0\n    },\n    {\n      \"_id\": \"6b23b513f85f6af6ca39fadf\",\n      \"name\": \"Test Student\",\n      \"email\": \"student@test.com\",\n      \"role\": \"student\",\n      \"isActive\": true,\n      \"createdAt\": \"2026-12-17T10:10:27.222Z\",\n      \"updatedAt\": \"2026-12-17T10:10:27.222Z\",\n      \"__v\": 0\n    },\n    {\n      \"_id\": \"6b23bcdef85f6af6ca39fae0\",\n      \"name\": \"Rahul Student\",\n      \"email\": \"rahul@gmail.com\",\n      \"role\": \"student\",\n      \"isActive\": true,\n      \"createdAt\": \"2026-12-17T10:43:42.318Z\",\n      \"updatedAt\": \"2026-12-17T10:43:42.318Z\",\n      \"__v\": 0\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get user by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": [
+            {
+              "name": "User ID response",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5000/api/users/6ac497c6e83dfd4e0c3f24f1",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "api",
+                    "users",
+                    "6ac497c6e83dfd4e0c3f24f1"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "252"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"fc-xrT/Jx9FolWAYIk+6vjgjcBKlT0\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 17 Dec 2026 10:55:29 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"User fetched successfully\",\n  \"data\": {\n    \"role\": \"student\",\n    \"_id\": \"6ac497c6e83dfd4e0c3f24f1\",\n    \"name\": \"ahmed aiman\",\n    \"email\": \"aiman12@gmail.com\",\n    \"age\": 21,\n    \"isActive\": true,\n    \"isDeleted\": false,\n    \"createdAt\": \"2026-10-06T06:40:06.445Z\",\n    \"__v\": 0\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update user",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete user",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Submission",
+      "item": [
+        {
+          "name": "Student submits assignment",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": [
+            {
+              "name": "false",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"assignmentId\": \"YOUR_ASSIGNMENT_ID\",\r\n  \"content\": \"My assignment submission.\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:5000/api/submissions",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "api",
+                    "submissions"
+                  ]
+                }
+              },
+              "status": "Internal Server Error",
+              "code": 500,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "175"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"af-Z9+SOGLpS5TEevoicSEb4r3SZXM\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 17 Dec 2026 11:43:55 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Cast to ObjectId failed for value \\\"YOUR_ASSIGNMENT_ID\\\" (type string) at path \\\"_id\\\" for model \\\"Assignment\\\"\",\n  \"error\": {\n    \"code\": \"INTERNAL_ERROR\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Instructor reviews submission",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Assignment",
+      "item": [
+        {
+          "name": "Only instructors can create assignments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get assignment by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Course",
+      "item": [
+        {
+          "name": "createCourse",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getAllCourses",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": [
+            {
+              "name": "getAllCourses",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5000/api/courses?page=1&limit=2",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "api",
+                    "courses"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "2"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "814"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"32e-qoXVZNE8reBU3BAF9DQC9TBNcrE\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 17 Dec 2026 17:37:36 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Courses fetched successfully\",\n  \"data\": [\n    {\n      \"_id\": \"6b1d152a4176e4cf1ef2e79a\",\n      \"title\": \"Express.js Masterclass\",\n      \"description\": \"Complete Express.js backend development course.\",\n      \"instructorId\": {\n        \"_id\": \"6b193c74a1deb01531490527\",\n        \"name\": \"Instructor One\",\n        \"email\": \"instructor1@example.com\"\n      },\n      \"isPublished\": true,\n      \"createdAt\": \"2026-12-12T09:34:34.187Z\",\n      \"updatedAt\": \"2026-12-12T09:36:39.243Z\",\n      \"__v\": 0\n    },\n    {\n      \"_id\": \"6b193c75a1deb0153149052c\",\n      \"title\": \"Node.js Backend\",\n      \"description\": \"Learn backend development with Node.js.\",\n      \"instructorId\": {\n        \"_id\": \"6b193c74a1deb01531490528\",\n        \"name\": \"Instructor Two\",\n        \"email\": \"instructor2@example.com\"\n      },\n      \"isPublished\": true,\n      \"createdAt\": \"2026-12-09T11:33:09.535Z\",\n      \"updatedAt\": \"2026-12-09T11:33:09.535Z\",\n      \"__v\": 0\n    }\n  ],\n  \"pagination\": {\n    \"totalCourses\": 3,\n    \"currentPage\": 1,\n    \"totalPages\": 2,\n    \"limit\": 2\n  }\n}"
+            },
+            {
+              "name": "getAllCourses",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5000/api/courses?page=2&limit=2",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "api",
+                    "courses"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "2"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "2"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "462"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"1ce-4Ena7ue2tb6pgBTdaiqByQcbX38\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 17 Dec 2026 17:40:08 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Courses fetched successfully\",\n  \"data\": [\n    {\n      \"_id\": \"6b193c75a1deb0153149052b\",\n      \"title\": \"JavaScript Basics\",\n      \"description\": \"Learn JavaScript fundamentals.\",\n      \"instructorId\": {\n        \"_id\": \"6b193c74a1deb01531490527\",\n        \"name\": \"Instructor One\",\n        \"email\": \"instructor1@example.com\"\n      },\n      \"isPublished\": true,\n      \"createdAt\": \"2026-12-09T11:33:09.535Z\",\n      \"updatedAt\": \"2026-12-09T11:33:09.535Z\",\n      \"__v\": 0\n    }\n  ],\n  \"pagination\": {\n    \"totalCourses\": 3,\n    \"currentPage\": 2,\n    \"totalPages\": 2,\n    \"limit\": 2\n  }\n}"
+            },
+            {
+              "name": "getAllCourses",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5000/api/courses?search=JavaScript",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "api",
+                    "courses"
+                  ],
+                  "query": [
+                    {
+                      "key": "search",
+                      "value": "JavaScript"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "463"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"1cf-3w7gC0RMM23Z0nYBuuvRH8307rM\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 17 Dec 2026 17:42:05 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Courses fetched successfully\",\n  \"data\": [\n    {\n      \"_id\": \"6b193c75a1deb0153149052b\",\n      \"title\": \"JavaScript Basics\",\n      \"description\": \"Learn JavaScript fundamentals.\",\n      \"instructorId\": {\n        \"_id\": \"6b193c74a1deb01531490527\",\n        \"name\": \"Instructor One\",\n        \"email\": \"instructor1@example.com\"\n      },\n      \"isPublished\": true,\n      \"createdAt\": \"2026-12-09T11:33:09.535Z\",\n      \"updatedAt\": \"2026-12-09T11:33:09.535Z\",\n      \"__v\": 0\n    }\n  ],\n  \"pagination\": {\n    \"totalCourses\": 1,\n    \"currentPage\": 1,\n    \"totalPages\": 1,\n    \"limit\": 10\n  }\n}"
+            },
+            {
+              "name": "getAllCourses",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5000/api/courses?sortBy=title&order=asc",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "api",
+                    "courses"
+                  ],
+                  "query": [
+                    {
+                      "key": "sortBy",
+                      "value": "title"
+                    },
+                    {
+                      "key": "order",
+                      "value": "asc"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "1138"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"472-W9J8GW3ApKBfGFImTc/sGBzVayU\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 17 Dec 2026 17:44:47 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Courses fetched successfully\",\n  \"data\": [\n    {\n      \"_id\": \"6b1d152a4176e4cf1ef2e79a\",\n      \"title\": \"Express.js Masterclass\",\n      \"description\": \"Complete Express.js backend development course.\",\n      \"instructorId\": {\n        \"_id\": \"6b193c74a1deb01531490527\",\n        \"name\": \"Instructor One\",\n        \"email\": \"instructor1@example.com\"\n      },\n      \"isPublished\": true,\n      \"createdAt\": \"2026-12-12T09:34:34.187Z\",\n      \"updatedAt\": \"2026-12-12T09:36:39.243Z\",\n      \"__v\": 0\n    },\n    {\n      \"_id\": \"6b193c75a1deb0153149052b\",\n      \"title\": \"JavaScript Basics\",\n      \"description\": \"Learn JavaScript fundamentals.\",\n      \"instructorId\": {\n        \"_id\": \"6b193c74a1deb01531490527\",\n        \"name\": \"Instructor One\",\n        \"email\": \"instructor1@example.com\"\n      },\n      \"isPublished\": true,\n      \"createdAt\": \"2026-12-09T11:33:09.535Z\",\n      \"updatedAt\": \"2026-12-09T11:33:09.535Z\",\n      \"__v\": 0\n    },\n    {\n      \"_id\": \"6b193c75a1deb0153149052c\",\n      \"title\": \"Node.js Backend\",\n      \"description\": \"Learn backend development with Node.js.\",\n      \"instructorId\": {\n        \"_id\": \"6b193c74a1deb01531490528\",\n        \"name\": \"Instructor Two\",\n        \"email\": \"instructor2@example.com\"\n      },\n      \"isPublished\": true,\n      \"createdAt\": \"2026-12-09T11:33:09.535Z\",\n      \"updatedAt\": \"2026-12-09T11:33:09.535Z\",\n      \"__v\": 0\n    }\n  ],\n  \"pagination\": {\n    \"totalCourses\": 3,\n    \"currentPage\": 1,\n    \"totalPages\": 1,\n    \"limit\": 10\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "getCourseById",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "updateCourse",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "deleteCourse",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Enrollment",
+      "item": [
+        {
+          "name": "enrollStudent",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getMyCourses",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Lesson",
+      "item": [
+        {
+          "name": "createLesson",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getLessonsByCourse",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "register",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": [
+            {
+              "name": "register successfully",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"name\": \" Aiman\",\r\n  \"email\": \"aiman27@gmail.com\",\r\n  \"password\": \"Ahmed@123\",\r\n  \"role\": \"student\",\r\n  \"age\": 22\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:5000/api/auth/register",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "api",
+                    "auth",
+                    "register"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "261"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"105-2Lx5YtGwiFq9r/2tX4vMfV8aylA\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 17 Dec 2026 11:25:03 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"User registered successfully\",\n  \"data\": {\n    \"name\": \"Aiman\",\n    \"email\": \"aiman27@gmail.com\",\n    \"role\": \"student\",\n    \"isActive\": true,\n    \"_id\": \"6b23c68ef85f6af6ca39fae2\",\n    \"createdAt\": \"2026-12-17T11:25:02.966Z\",\n    \"updatedAt\": \"2026-12-17T11:25:02.966Z\",\n    \"__v\": 0\n  }\n}"
+            },
+            {
+              "name": "User already exists",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"name\": \"Ahmed Aiman\",\r\n  \"email\": \"aiman12@gmail.com\",\r\n  \"password\": \"Ahmed@123\",\r\n  \"role\": \"student\",\r\n  \"age\": 21\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:5000/api/auth/register",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "api",
+                    "auth",
+                    "register"
+                  ]
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "88"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"58-Vx1e3UFa34dtAe+Jx73Ji4KP5os\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 17 Dec 2026 11:26:01 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"User already exists\",\n  \"error\": {\n    \"code\": \"USER_ALREADY_EXISTS\"\n  }\n}"
+            },
+            {
+              "name": "Validation failed",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"name\": \"A\",\r\n  \"email\": \"invalid-email\",\r\n  \"password\": \"123\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:5000/api/auth/register",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "api",
+                    "auth",
+                    "register"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "202"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"ca-qUzx6YjS833DJ8ORK1z73wlphzY\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 17 Dec 2026 17:24:10 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    \"\\\"name\\\" length must be at least 2 characters long\",\n    \"\\\"email\\\" must be a valid email\",\n    \"\\\"password\\\" length must be at least 6 characters long\"\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "login",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": [
+            {
+              "name": "\"Login successful",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \r\n  \"email\": \"aiman27@gmail.com\",\r\n  \"password\": \"Ahmed@123\"\r\n\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:5000/api/auth/login",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "api",
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "462"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"1ce-QosEjy93kOik+y2EdUNupfWY5n0\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 17 Dec 2026 11:28:28 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Login successful\",\n  \"data\": {\n    \"user\": {\n      \"_id\": \"6b23c68ef85f6af6ca39fae2\",\n      \"name\": \"Aiman\",\n      \"email\": \"aiman27@gmail.com\",\n      \"role\": \"student\",\n      \"isActive\": true,\n      \"createdAt\": \"2026-12-17T11:25:02.966Z\",\n      \"updatedAt\": \"2026-12-17T11:25:02.966Z\",\n      \"__v\": 0\n    },\n    \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMjNjNjhlZjg1ZjZhZjZjYTM5ZmFlMiIsInJvbGUiOiJzdHVkZW50IiwiaWF0IjoxNzk3NTA2OTA4LCJleHAiOjE3OTgxMTE3MDh9.lr8RtAdOrXvvtLhgFTl4mLpIKM099OdMbRlNqMD2DnY\"\n  }\n}"
+            },
+            {
+              "name": "Invalid email or password",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \r\n  \"email\": \"aiman27@gmail.com\",\r\n  \"password\": \"Ah3\"\r\n\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:5000/api/auth/login",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "api",
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "89"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"59-MVPyCLJ78gxCAF6J29I10cTAt9c\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 17 Dec 2026 11:29:26 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Invalid email or password\",\n  \"error\": {\n    \"code\": \"INTERNAL_ERROR\"\n  }\n}"
+            },
+            {
+              "name": "login new successful",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"email\": \"instructor1@example.com\",\r\n  \"password\": \"Instructor@123\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:5000/api/auth/login",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "api",
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "484"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"1e4-nAdnXtCo6rYC/fkZNG35QFsPIrU\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 17 Dec 2026 17:32:28 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Login successful\",\n  \"data\": {\n    \"user\": {\n      \"_id\": \"6b193c74a1deb01531490527\",\n      \"name\": \"Instructor One\",\n      \"email\": \"instructor1@example.com\",\n      \"role\": \"instructor\",\n      \"isActive\": true,\n      \"createdAt\": \"2026-12-09T11:33:08.666Z\",\n      \"updatedAt\": \"2026-12-09T11:33:08.666Z\",\n      \"__v\": 0\n    },\n    \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMTkzYzc0YTFkZWIwMTUzMTQ5MDUyNyIsInJvbGUiOiJpbnN0cnVjdG9yIiwiaWF0IjoxNzk3NTI4NzQ4LCJleHAiOjE3OTgxMzM1NDh9.LamROZ1wrWgyQD3IoyaNteYnaz39unQeH12JqJznj5U\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "getMe",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": [
+            {
+              "name": "user profile successful",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5000/api/auth/me",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "api",
+                    "auth",
+                    "me"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "266"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"10a-OkVr4mAzGjDZbMNsTnpBd1Cke10\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 17 Dec 2026 11:32:29 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"User profile fetched successfully\",\n  \"data\": {\n    \"_id\": \"6b23c68ef85f6af6ca39fae2\",\n    \"name\": \"Aiman\",\n    \"email\": \"aiman27@gmail.com\",\n    \"role\": \"student\",\n    \"isActive\": true,\n    \"createdAt\": \"2026-12-17T11:25:02.966Z\",\n    \"updatedAt\": \"2026-12-17T11:25:02.966Z\",\n    \"__v\": 0\n  }\n}"
+            },
+            {
+              "name": "false no token provided",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5000/api/auth/me",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "5000",
+                  "path": [
+                    "api",
+                    "auth",
+                    "me"
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "63"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"3f-y8SLTY/iIFOhV6YQ0m51m2/wHqo\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 17 Dec 2026 11:34:23 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Access denied. No token provided.\"\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

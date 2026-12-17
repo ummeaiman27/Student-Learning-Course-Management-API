@@ -1,0 +1,107 @@
+import Submission from "../models/Submission.js";
+import Assignment from "../models/Assignment.js";
+import Enrollment from "../models/Enrollment.js";
+import Course from "../models/Course.js";
+
+// Submit assignment
+export const submitAssignment = async (assignmentId, studentId, content) => {
+  const assignment = await Assignment.findById(assignmentId);
+
+  if (!assignment) {
+    const error = new Error("Assignment not found");
+    error.statusCode = 404;
+    error.code = "ASSIGNMENT_NOT_FOUND";
+    throw error;
+  }
+
+  // Check enrollment
+  const enrollment = await Enrollment.findOne({
+    studentId,
+    courseId: assignment.courseId
+  });
+
+  if (!enrollment) {
+    const error = new Error("You are not enrolled in this course");
+    error.statusCode = 403;
+    error.code = "NOT_ENROLLED";
+    throw error;
+  }
+
+  // Check deadline
+  if (new Date() > new Date(assignment.dueDate)) {
+    const error = new Error("Assignment deadline has passed");
+    error.statusCode = 400;
+    error.code = "DEADLINE_PASSED";
+    throw error;
+  }
+
+  // Check duplicate submission
+  const existingSubmission = await Submission.findOne({
+    assignmentId,
+    studentId
+  });
+
+  if (existingSubmission) {
+    const error = new Error("You have already submitted this assignment");
+    error.statusCode = 409;
+    error.code = "ALREADY_SUBMITTED";
+    throw error;
+  }
+
+  const submission = await Submission.create({
+    assignmentId,
+    studentId,
+    content
+  });
+
+  return submission;
+};
+
+// Review submission
+export const reviewSubmission = async (
+  submissionId,
+  instructorId,
+  marks,
+  feedback
+) => {
+  const submission = await Submission.findById(submissionId);
+
+  if (!submission) {
+    const error = new Error("Submission not found");
+    error.statusCode = 404;
+    error.code = "SUBMISSION_NOT_FOUND";
+    throw error;
+  }
+
+  const assignment = await Assignment.findById(submission.assignmentId);
+
+  if (!assignment) {
+    const error = new Error("Assignment not found");
+    error.statusCode = 404;
+    error.code = "ASSIGNMENT_NOT_FOUND";
+    throw error;
+  }
+
+  const course = await Course.findById(assignment.courseId);
+
+  if (!course) {
+    const error = new Error("Course not found");
+    error.statusCode = 404;
+    error.code = "COURSE_NOT_FOUND";
+    throw error;
+  }
+
+  if (course.instructorId.toString() !== instructorId.toString()) {
+    const error = new Error("You are not the owner of this course");
+    error.statusCode = 403;
+    error.code = "FORBIDDEN";
+    throw error;
+  }
+
+  submission.marks = marks;
+  submission.feedback = feedback;
+
+  await submission.save();
+
+  return submission;
+};
