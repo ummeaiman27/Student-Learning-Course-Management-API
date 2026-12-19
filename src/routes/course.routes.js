@@ -11,10 +11,10 @@ import {
 
 import { protect } from "../middlewares/auth.middleware.js";
 import { authorize } from "../middlewares/authorize.middleware.js";
-
 import {
   createCourseValidation,
-  updateCourseValidation
+  updateCourseValidation,
+  getCoursesQueryValidation
 } from "../validations/course.validation.js";
 
 import { validate } from "../middlewares/validate.middleware.js";
@@ -30,7 +30,11 @@ router.post(
   createCourseController
 );
 
-router.get("/", getAllCoursesController);
+router.get(
+  "/",
+  validate(getCoursesQueryValidation, "query"),
+  getAllCoursesController
+);
 
 router.get("/:id", getCourseByIdController);
 

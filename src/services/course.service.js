@@ -43,6 +43,13 @@ export const getAllCourses = async (user, query = {}) => {
     };
   }
 
+  // Filter courses by instructor
+if (query.instructorId) {
+  filter.instructorId = query.instructorId;
+}
+
+
+
   // Sorting
   const allowedSortFields = ["createdAt", "updatedAt", "title"];
   const sortBy = allowedSortFields.includes(query.sortBy)
@@ -60,14 +67,14 @@ export const getAllCourses = async (user, query = {}) => {
     .limit(limit);
 
   return {
-    courses,
-    pagination: {
-      totalCourses,
-      currentPage: page,
-      totalPages: Math.ceil(totalCourses / limit),
-      limit
-    }
-  };
+  courses,
+  pagination: {
+    page,
+    limit,
+    totalRecords: totalCourses,
+    totalPages: Math.ceil(totalCourses / limit)
+  }
+};
 };
 
 // Get course by ID

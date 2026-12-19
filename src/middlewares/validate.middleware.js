@@ -1,7 +1,9 @@
-export const validate = (schema) => {
+
+export const validate = (schema, property = "body") => {
   return (req, res, next) => {
-    const { error } = schema.validate(req.body, {
-      abortEarly: false
+    const { error, value } = schema.validate(req[property], {
+      abortEarly: false,
+      convert: true
     });
 
     if (error) {
@@ -11,6 +13,10 @@ export const validate = (schema) => {
         errors: error.details.map((detail) => detail.message)
       });
     }
+
+   if (property === "body") {
+  req.body = value;
+}
 
     next();
   };
