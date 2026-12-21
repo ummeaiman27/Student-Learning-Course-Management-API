@@ -1,7 +1,6 @@
 import express from "express";
 
 import {
-  enrollStudentController,
   getMyCoursesController
 } from "../controllers/enrollment.controller.js";
 
@@ -11,12 +10,6 @@ import { authorize } from "../middlewares/authorize.middleware.js";
 const router = express.Router();
 
 router.use(protect);
-
-router.post(
-  "/",
-  authorize("student"),
-  enrollStudentController
-);
 
 router.get(
   "/my-courses",

@@ -97,11 +97,61 @@ export const reviewSubmission = async (
     error.code = "FORBIDDEN";
     throw error;
   }
+// Check maximum marks allowed for this assignment
+if (marks > assignment.maxMarks) {
+  const error = new Error(
+    `Marks cannot exceed maximum marks (${assignment.maxMarks})`
+  );
+  error.statusCode = 400;
+  error.code = "INVALID_MARKS";
+  throw error;
+}
 
-  submission.marks = marks;
-  submission.feedback = feedback;
+submission.marks = marks;
+submission.feedback = feedback;
 
   await submission.save();
 
   return submission;
+};
+
+// Get all submissions of an assignment
+export const getAssignmentSubmissions = async (
+  assignmentId,
+  instructorId
+) => {
+  const assignment = await Assignment.findById(assignmentId);
+
+  if (!assignment) {
+    const error = new Error("Assignment not found");
+    error.statusCode = 404;
+    throw error;
+  }
+
+  const course = await Course.findById(assignment.courseId);
+
+  if (!course) {
+    const error = new Error("Course not found");
+    error.statusCode = 404;
+    throw error;
+  }
+
+  // Check instructor ownership
+  if (course.instructorId.toString() !== instructorId.toString()) {
+    const error = new Error("You are not the owner of this course");
+    error.statusCode = 403;
+    throw error;
+  }
+
+  return Submission.find({ assignmentId })
+    .populate("studentId", "name email")
+    .populate("assignmentId", "title dueDate")
+    .sort({ createdAt: -1 });
+};
+
+// Get logged-in student's results
+export const getMyResults = async (studentId) => {
+  return Submission.find({ studentId })
+    .populate("assignmentId", "title dueDate courseId")
+    .sort({ createdAt: -1 });
 };

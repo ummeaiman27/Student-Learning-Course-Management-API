@@ -6,6 +6,10 @@ import lessonRoutes from "./routes/lesson.routes.js";
 import enrollmentRoutes from "./routes/enrollment.routes.js";
 import assignmentRoutes from "./routes/assignment.routes.js";
 import submissionRoutes from "./routes/submission.routes.js";
+import progressRoutes from "./routes/progress.routes.js";
+import adminRoutes from "./routes/admin.routes.js";
+
+
 
 import express from "express";
 import cors from "cors";
@@ -21,7 +25,8 @@ app.use("/api/courses", lessonRoutes);
 app.use("/api/enrollments", enrollmentRoutes);
 app.use("/api/assignments", assignmentRoutes);
 app.use("/api/submissions", submissionRoutes);
-
+app.use("/api/progress", progressRoutes);
+app.use("/api/admin", adminRoutes);
 
 app.get("/health", (req, res) => {
   res.json({ success: true, message: "API is running" });

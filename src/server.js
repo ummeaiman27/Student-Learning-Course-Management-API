@@ -1,7 +1,6 @@
 
 import dotenv from "dotenv";
 dotenv.config();
-// console.log("Mongo URI loaded:", Boolean(process.env.MONGODB_URI));
 
 import app from "./app.js";
 import connectDB from "./config/db.js";

@@ -8,7 +8,7 @@ export const enrollStudentController = async (req, res, next) => {
   try {
     const enrollment = await enrollStudent(
       req.user._id,
-      req.body.courseId
+      req.params.id
     );
 
     return res.status(201).json({

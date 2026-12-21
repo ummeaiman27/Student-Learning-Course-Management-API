@@ -1,4 +1,3 @@
-
 import mongoose from "mongoose";
 
 const courseSchema = new mongoose.Schema(
@@ -20,6 +19,11 @@ const courseSchema = new mongoose.Schema(
     isPublished: {
       type: Boolean,
       default: false
+    },
+    status: {
+      type: String,
+      enum: ["draft", "published", "archived"],
+      default: "draft"
     }
   },
   { timestamps: true }

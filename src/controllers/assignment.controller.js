@@ -1,6 +1,7 @@
 import {
   createAssignment,
-  getAssignmentById
+  getAssignmentById,
+  getCourseAssignments
 } from "../services/assignment.service.js";
 
 // Create assignment
@@ -38,3 +39,22 @@ export const getAssignmentByIdController = async (req, res, next) => {
     next(error);
   }
 }; 
+
+
+// Get all assignments of a course
+export const getCourseAssignmentsController = async (req, res, next) => {
+  try {
+    const assignments = await getCourseAssignments(
+      req.params.courseId,
+      req.user
+    );
+
+    return res.status(200).json({
+      success: true,
+      message: "Course assignments fetched successfully",
+      data: assignments
+    });
+  } catch (error) {
+    next(error);
+  }
+};

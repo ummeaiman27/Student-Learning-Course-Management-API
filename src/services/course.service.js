@@ -5,12 +5,13 @@ import Enrollment from "../models/Enrollment.js";
 
 // Create course
 export const createCourse = async (courseData, instructorId) => {
-  const { title, description } = courseData;
+  const { title, description, status } = courseData;
 
   const course = await Course.create({
     title,
     description,
-    instructorId
+    instructorId,
+    status
   });
 
   return course;
@@ -110,8 +111,7 @@ export const updateCourse = async (courseId, updateData, instructorId) => {
     throw error;
   }
 
-  const allowedFields = ["title", "description", "isPublished"];
-
+  const allowedFields = ["title", "description", "isPublished", "status"];
   for (const field of allowedFields) {
     if (updateData[field] !== undefined) {
       course[field] = updateData[field];

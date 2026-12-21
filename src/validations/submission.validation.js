@@ -6,6 +6,6 @@ export const submitAssignmentValidation = Joi.object({
 });
 
 export const reviewSubmissionValidation = Joi.object({
-  marks: Joi.number().min(0).max(100).required(),
+  marks: Joi.number().min(0).required(),
   feedback: Joi.string().allow("").required()
 });

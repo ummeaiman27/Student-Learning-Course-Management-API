@@ -1,4 +1,3 @@
-
 import express from "express";
 
 import {
@@ -9,8 +8,12 @@ import {
   deleteCourseController
 } from "../controllers/course.controller.js";
 
+import { enrollStudentController } from "../controllers/enrollment.controller.js";
+
 import { protect } from "../middlewares/auth.middleware.js";
 import { authorize } from "../middlewares/authorize.middleware.js";
+import { validateObjectId } from "../middlewares/validateObjectId.middleware.js";
+
 import {
   createCourseValidation,
   updateCourseValidation,
@@ -36,11 +39,23 @@ router.get(
   getAllCoursesController
 );
 
-router.get("/:id", getCourseByIdController);
+router.get(
+  "/:id",
+  validateObjectId(),
+  getCourseByIdController
+);
+
+router.post(
+  "/:id/enroll",
+  authorize("student"),
+  validateObjectId(),
+  enrollStudentController
+);
 
 router.patch(
   "/:id",
   authorize("instructor"),
+  validateObjectId(),
   validate(updateCourseValidation),
   updateCourseController
 );
@@ -48,6 +63,7 @@ router.patch(
 router.delete(
   "/:id",
   authorize("instructor"),
+  validateObjectId(),
   deleteCourseController
 );
 

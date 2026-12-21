@@ -3,11 +3,16 @@ import express from "express";
 
 import {
   submitAssignmentController,
-  reviewSubmissionController
+  reviewSubmissionController,
+  getAssignmentSubmissionsController,
+  getMyResultsController
 } from "../controllers/submission.controller.js";
 
 import { protect } from "../middlewares/auth.middleware.js";
 import { authorize } from "../middlewares/authorize.middleware.js";
+
+import { validateObjectId } from "../middlewares/validateObjectId.middleware.js";
+
 
 import {
   submitAssignmentValidation,
@@ -28,10 +33,28 @@ router.post(
   submitAssignmentController
 );
 
+// Instructor views assignment submissions
+router.get(
+  "/assignment/:assignmentId",
+  authorize("instructor"),
+  validateObjectId("assignmentId"),
+  getAssignmentSubmissionsController
+);
+
+// Student views their own results
+router.get(
+  "/my-results",
+  authorize("student"),
+  getMyResultsController
+);
+
+
+
 // Instructor reviews submission
 router.patch(
   "/:id/review",
   authorize("instructor"),
+  validateObjectId(),
   validate(reviewSubmissionValidation),
   reviewSubmissionController
 );

@@ -1,4 +1,3 @@
-
 import mongoose from "mongoose";
 
 const submissionSchema = new mongoose.Schema(
@@ -33,6 +32,12 @@ const submissionSchema = new mongoose.Schema(
   {
     timestamps: true
   }
+);
+
+// One submission per student per assignment
+submissionSchema.index(
+  { assignmentId: 1, studentId: 1 },
+  { unique: true }
 );
 
 const Submission = mongoose.model("Submission", submissionSchema);

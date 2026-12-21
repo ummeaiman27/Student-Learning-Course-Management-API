@@ -1,4 +1,3 @@
-
 import express from "express";
 
 import {
@@ -6,24 +5,29 @@ import {
   getAllUsersController,
   getUserByIdController,
   updateUserController,
-  deleteUserController
+  deleteUserController,
+  getMyProfileController,
+  updateMyProfileController
 } from "../controllers/user.controller.js";
+
+import { protect } from "../middlewares/auth.middleware.js";
+import { authorize } from "../middlewares/authorize.middleware.js";
+import { validateObjectId } from "../middlewares/validateObjectId.middleware.js";
 
 const router = express.Router();
 
-// Create user
-router.post("/", createUserController);
+router.use(protect);
 
-// Get all users
+router.get("/profile", getMyProfileController);
+router.patch("/profile", updateMyProfileController);
+
+router.use(authorize("admin"));
+
+router.post("/", createUserController);
 router.get("/", getAllUsersController);
 
-// Get user by ID
-router.get("/:id", getUserByIdController);
-
-// Update user
-router.patch("/:id", updateUserController);
-
-// Delete user
-router.delete("/:id", deleteUserController);
+router.get("/:id", validateObjectId(), getUserByIdController);
+router.patch("/:id", validateObjectId(), updateUserController);
+router.delete("/:id", validateObjectId(), deleteUserController);
 
 export default router;

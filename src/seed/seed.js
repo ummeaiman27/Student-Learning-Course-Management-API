@@ -12,26 +12,8 @@ const seedData = async () => {
   try {
     await connectDB();
 
-    // Remove only our sample records
-    await Course.deleteMany({
-      title: {
-        $in: ["JavaScript Basics", "Node.js Backend"]
-      }
-    });
-
-    await User.deleteMany({
-      email: {
-        $in: [
-          "instructor1@example.com",
-          "instructor2@example.com",
-          "student1@example.com",
-          "student2@example.com"
-        ]
-      }
-    });
-
-    // Create 2 instructors and 2 students
-    const users = await User.create([
+    // Create sample users only if they do not already exist
+    const sampleUsers = [
       {
         name: "Instructor One",
         email: "instructor1@example.com",
@@ -55,14 +37,39 @@ const seedData = async () => {
         email: "student2@example.com",
         passwordHash: "Student@123",
         role: "student"
+      },
+      {
+        name: "Admin",
+        email: "admin@example.com",
+        passwordHash: "Admin@123",
+        role: "admin"
       }
-    ]);
+    ];
 
-    const instructor1 = users[0];
-    const instructor2 = users[1];
+    for (const userData of sampleUsers) {
+      const existingUser = await User.findOne({
+        email: userData.email
+      });
 
-    // Create 2 courses
-    await Course.create([
+      if (!existingUser) {
+        await User.create(userData);
+        console.log(`Created user: ${userData.email}`);
+      } else {
+        console.log(`User already exists: ${userData.email}`);
+      }
+    }
+
+    // Find instructors for course creation
+    const instructor1 = await User.findOne({
+      email: "instructor1@example.com"
+    });
+
+    const instructor2 = await User.findOne({
+      email: "instructor2@example.com"
+    });
+
+    // Create courses only if they do not already exist
+    const sampleCourses = [
       {
         title: "JavaScript Basics",
         description: "Learn JavaScript fundamentals.",
@@ -75,10 +82,23 @@ const seedData = async () => {
         instructorId: instructor2._id,
         isPublished: true
       }
-    ]);
+    ];
 
-    console.log("Seed data inserted successfully!");
-    console.log("2 Instructors, 2 Students and 2 Courses created.");
+    for (const courseData of sampleCourses) {
+      const existingCourse = await Course.findOne({
+        title: courseData.title
+      });
+
+      if (!existingCourse) {
+        await Course.create(courseData);
+        console.log(`Created course: ${courseData.title}`);
+      } else {
+        console.log(`Course already exists: ${courseData.title}`);
+      }
+    }
+
+    console.log("Seed process completed successfully!");
+
   } catch (error) {
     console.error("Seed Error:", error.message);
   } finally {

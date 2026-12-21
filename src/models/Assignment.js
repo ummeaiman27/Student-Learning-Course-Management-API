@@ -1,4 +1,3 @@
-
 import mongoose from "mongoose";
 
 const assignmentSchema = new mongoose.Schema(
@@ -13,6 +12,18 @@ const assignmentSchema = new mongoose.Schema(
       type: String,
       required: true,
       trim: true
+    },
+
+    description: {
+      type: String,
+      required: true,
+      trim: true
+    },
+
+    maxMarks: {
+      type: Number,
+      required: true,
+      min: 1
     },
 
     dueDate: {

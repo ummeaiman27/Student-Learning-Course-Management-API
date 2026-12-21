@@ -1,6 +1,8 @@
 import {
   submitAssignment,
-  reviewSubmission
+  reviewSubmission,
+  getAssignmentSubmissions,
+  getMyResults
 } from "../services/submission.service.js";
 
 // Submit assignment
@@ -36,6 +38,40 @@ export const reviewSubmissionController = async (req, res, next) => {
       success: true,
       message: "Submission reviewed successfully",
       data: submission
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+
+// Get assignment submissions
+export const getAssignmentSubmissionsController = async (req, res, next) => {
+  try {
+    const submissions = await getAssignmentSubmissions(
+      req.params.assignmentId,
+      req.user._id
+    );
+
+    return res.status(200).json({
+      success: true,
+      message: "Assignment submissions fetched successfully",
+      data: submissions
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+// Get logged-in student's results
+export const getMyResultsController = async (req, res, next) => {
+  try {
+    const results = await getMyResults(req.user._id);
+
+    return res.status(200).json({
+      success: true,
+      message: "Your results fetched successfully",
+      data: results
     });
   } catch (error) {
     next(error);

@@ -81,3 +81,52 @@ export const deleteUser = async (userId) => {
 
   return user;
 };
+
+export const getMyProfile = async (userId) => {
+  const user = await User.findById(userId).select("-passwordHash");
+
+  if (!user) {
+    const error = new Error("User not found");
+    error.statusCode = 404;
+    throw error;
+  }
+
+  return user;
+};
+
+export const updateMyProfile = async (userId, updateData) => {
+  const user = await User.findById(userId);
+
+  if (!user) {
+    const error = new Error("User not found");
+    error.statusCode = 404;
+    throw error;
+  }
+
+  // Users can update only their own name and email
+  if (updateData.name !== undefined) {
+    user.name = updateData.name;
+  }
+
+  if (updateData.email !== undefined) {
+    const existingUser = await User.findOne({
+      email: updateData.email,
+      _id: { $ne: userId }
+    });
+
+    if (existingUser) {
+      const error = new Error("Email already in use");
+      error.statusCode = 409;
+      throw error;
+    }
+
+    user.email = updateData.email;
+  }
+
+  await user.save();
+
+  const safeUser = user.toObject();
+  delete safeUser.passwordHash;
+
+  return safeUser;
+};
