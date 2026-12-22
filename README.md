@@ -1,6 +1,6 @@
 # Student Learning & Course Management API
 
-A RESTful backend API built using Node.js, Express.js, and MongoDB to manage an online learning platform. It supports students, instructors, and administrators with role-based access control.
+A RESTful backend API built using **Node.js, Express.js, and MongoDB** to manage an online learning platform. It supports students, instructors, and administrators with role-based access control.
 
 ## Technologies Used
 
@@ -32,8 +32,7 @@ A RESTful backend API built using Node.js, Express.js, and MongoDB to manage an 
 - Instructor ownership verification
 
 ### Lesson Management
-- Create lessons
-- Retrieve course lessons
+- Create and retrieve course lessons
 - Lesson ordering using position
 
 ### Enrollment Management
@@ -82,6 +81,13 @@ src/
 ├── validations/
 ├── app.js
 └── server.js
+
+postman/
+README.md
+.env.example
+.gitignore
+package.json
+package-lock.json
 ```
 
 ## Database Models
@@ -96,23 +102,23 @@ The application uses the following MongoDB models:
 6. Submission
 7. Progress
 
-Compound unique indexes are used to prevent duplicate enrollments, assignment submissions, and lesson progress records.
+Compound unique indexes help prevent duplicate enrollments, assignment submissions, and lesson progress records.
 
 ## Installation
 
-Clone the repository:
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/ummeaiman27/Student-Learning-Course-Management-API.git
 ```
 
-Move into the project directory:
+### 2. Move into the Project Directory
 
 ```bash
 cd Student-Learning-Course-Management-API
 ```
 
-Install dependencies:
+### 3. Install Dependencies
 
 ```bash
 npm install
@@ -121,6 +127,8 @@ npm install
 ## Environment Variables
 
 Create a `.env` file in the root directory.
+
+You can use `.env.example` as a reference.
 
 Add your own database connection string and secret:
 
@@ -131,17 +139,17 @@ JWT_SECRET=your_secret_key
 JWT_EXPIRES_IN=7d
 ```
 
-Never commit your actual `.env` file or secret credentials to GitHub.
+**Important:** Never commit your actual `.env` file or secret credentials to GitHub.
 
 ## Run the Project
 
-Development mode:
+### Development Mode
 
 ```bash
 npm run dev
 ```
 
-Production mode:
+### Production Mode
 
 ```bash
 npm start
@@ -159,31 +167,44 @@ http://localhost:5000
 GET /health
 ```
 
+Expected response:
+
+```json
+{
+  "success": true,
+  "message": "API is running"
+}
+```
+
 ## Main API Endpoints
 
 | Module | Method | Endpoint |
 |---|---|---|
-| Register | POST | /api/auth/register |
-| Login | POST | /api/auth/login |
-| User Profile | GET | /api/users/profile |
-| Courses | GET | /api/courses |
-| Create Course | POST | /api/courses |
-| Course Details | GET | /api/courses/:id |
-| Update Course | PATCH | /api/courses/:id |
-| Delete Course | DELETE | /api/courses/:id |
-| Enroll | POST | /api/courses/:id/enroll |
-| My Courses | GET | /api/enrollments/my-courses |
-| Create Lesson | POST | /api/courses/:courseId/lessons |
-| Get Lessons | GET | /api/courses/:courseId/lessons |
-| Create Assignment | POST | /api/assignments |
-| Get Assignments | GET | /api/assignments/course/:courseId |
-| Submit Assignment | POST | /api/submissions |
-| My Results | GET | /api/submissions/my-results |
-| Review Submission | PATCH | /api/submissions/:id/review |
-| My Progress | GET | /api/progress/my |
-| Course Progress | GET | /api/progress/:courseId |
-| Complete Lesson | PATCH | /api/progress/:courseId/lessons/:lessonId/complete |
-| Admin Dashboard | GET | /api/admin/dashboard |
+| Register | POST | `/api/auth/register` |
+| Login | POST | `/api/auth/login` |
+| User Profile | GET | `/api/users/profile` |
+| Courses | GET | `/api/courses` |
+| Create Course | POST | `/api/courses` |
+| Course Details | GET | `/api/courses/:id` |
+| Update Course | PATCH | `/api/courses/:id` |
+| Delete Course | DELETE | `/api/courses/:id` |
+| Enroll | POST | `/api/courses/:id/enroll` |
+| My Courses | GET | `/api/enrollments/my-courses` |
+| Create Lesson | POST | `/api/courses/:courseId/lessons` |
+| Get Lessons | GET | `/api/courses/:courseId/lessons` |
+| Create Course Assignment | POST | `/api/courses/:id/assignments` |
+| Get Course Assignments | GET | `/api/courses/:id/assignments` |
+| Create Assignment | POST | `/api/assignments` |
+| Get Assignments by Course | GET | `/api/assignments/course/:courseId` |
+| Submit Assignment | POST | `/api/submissions` |
+| My Results | GET | `/api/submissions/my-results` |
+| Review Submission | PATCH | `/api/submissions/:id/review` |
+| My Progress | GET | `/api/progress/my` |
+| Course Progress | GET | `/api/progress/:courseId` |
+| Complete Lesson | PATCH | `/api/progress/:courseId/lessons/:lessonId/complete` |
+| Admin Dashboard | GET | `/api/admin/dashboard` |
+
+Note: Protected endpoints require authentication. Available operations depend on the user's role and resource ownership.
 
 ## Authentication
 
@@ -195,27 +216,42 @@ Add the following header in Postman:
 Authorization: Bearer YOUR_ACCESS_TOKEN
 ```
 
-Different roles have different permissions:
+### User Roles
 
-- Student: Browse published courses, enroll, access lessons, submit assignments, and track progress.
-- Instructor: Manage own courses, lessons, assignments, and review submissions.
-- Admin: Manage users and monitor platform activity.
+**Student**
+- Browse published courses
+- Enroll in courses
+- Access enrolled course lessons
+- Submit assignments
+- View marks and feedback
+- Track learning progress
+
+**Instructor**
+- Create and manage own courses
+- Create lessons and assignments
+- View student submissions
+- Review submissions and assign marks
+
+**Admin**
+- Manage users
+- Monitor platform activity
+- Access administrative resources
 
 ## Course Pagination, Search and Sorting
 
-Pagination:
+### Pagination
 
 ```http
 GET /api/courses?page=1&limit=10
 ```
 
-Search:
+### Search
 
 ```http
 GET /api/courses?search=JavaScript
 ```
 
-Sorting:
+### Sorting
 
 ```http
 GET /api/courses?sortBy=title&order=asc
@@ -237,7 +273,22 @@ The API uses centralized error handling with consistent JSON responses for error
 
 API endpoints can be tested using Postman.
 
-Test cases include authentication, course creation, enrollment, lesson management, assignment submission, grading, progress tracking, and authorization.
+The Postman collection and environment files are available in the `postman/` directory.
+
+Test scenarios include:
+
+- User authentication
+- Course creation and management
+- Student enrollment
+- Lesson management
+- Assignment creation and submission
+- Submission review and grading
+- Progress tracking
+- Invalid credentials
+- Missing authentication token
+- Duplicate enrollment
+- Invalid ObjectId
+- Instructor course ownership validation
 
 ## GitHub Repository
 
