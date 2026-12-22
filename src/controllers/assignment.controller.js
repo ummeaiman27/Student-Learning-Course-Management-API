@@ -7,8 +7,13 @@ import {
 // Create assignment
 export const createAssignmentController = async (req, res, next) => {
   try {
+    const assignmentData = {
+      ...req.body,
+      courseId: req.params.id || req.body.courseId
+    };
+
     const assignment = await createAssignment(
-      req.body,
+      assignmentData,
       req.user._id
     );
 
@@ -38,14 +43,15 @@ export const getAssignmentByIdController = async (req, res, next) => {
   } catch (error) {
     next(error);
   }
-}; 
-
+};
 
 // Get all assignments of a course
 export const getCourseAssignmentsController = async (req, res, next) => {
   try {
+    const courseId = req.params.id || req.params.courseId;
+
     const assignments = await getCourseAssignments(
-      req.params.courseId,
+      courseId,
       req.user
     );
 

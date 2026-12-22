@@ -10,6 +10,11 @@ import {
 
 import { enrollStudentController } from "../controllers/enrollment.controller.js";
 
+import {
+  createAssignmentController,
+  getCourseAssignmentsController
+} from "../controllers/assignment.controller.js";
+
 import { protect } from "../middlewares/auth.middleware.js";
 import { authorize } from "../middlewares/authorize.middleware.js";
 import { validateObjectId } from "../middlewares/validateObjectId.middleware.js";
@@ -20,12 +25,17 @@ import {
   getCoursesQueryValidation
 } from "../validations/course.validation.js";
 
+import {
+  createCourseAssignmentValidation
+} from "../validations/assignment.validation.js";
+
 import { validate } from "../middlewares/validate.middleware.js";
 
 const router = express.Router();
 
 router.use(protect);
 
+// Create course
 router.post(
   "/",
   authorize("instructor"),
@@ -33,18 +43,30 @@ router.post(
   createCourseController
 );
 
+// Get all courses
 router.get(
   "/",
   validate(getCoursesQueryValidation, "query"),
   getAllCoursesController
 );
 
-router.get(
-  "/:id",
+// Create assignment for a course (PDF endpoint)
+router.post(
+  "/:id/assignments",
+  authorize("instructor"),
   validateObjectId(),
-  getCourseByIdController
+  validate(createCourseAssignmentValidation),
+  createAssignmentController
 );
 
+// Get course assignments (PDF endpoint)
+router.get(
+  "/:id/assignments",
+  validateObjectId(),
+  getCourseAssignmentsController
+);
+
+// Enroll student
 router.post(
   "/:id/enroll",
   authorize("student"),
@@ -52,6 +74,14 @@ router.post(
   enrollStudentController
 );
 
+// Get course by ID
+router.get(
+  "/:id",
+  validateObjectId(),
+  getCourseByIdController
+);
+
+// Update course
 router.patch(
   "/:id",
   authorize("instructor"),
@@ -60,6 +90,7 @@ router.patch(
   updateCourseController
 );
 
+// Delete course
 router.delete(
   "/:id",
   authorize("instructor"),

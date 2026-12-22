@@ -1,4 +1,3 @@
-
 import Course from "../models/Course.js";
 import Lesson from "../models/Lesson.js";
 import Enrollment from "../models/Enrollment.js";
@@ -11,7 +10,7 @@ export const createCourse = async (courseData, instructorId) => {
     title,
     description,
     instructorId,
-    status
+    status: status || "draft"
   });
 
   return course;
@@ -27,13 +26,9 @@ export const getAllCourses = async (user, query = {}) => {
 
   // Students can only see published courses
   if (user.role === "student") {
-    filter.isPublished = true;
-  } else if (query.isPublished !== undefined) {
-    if (query.isPublished === "true") {
-      filter.isPublished = true;
-    } else if (query.isPublished === "false") {
-      filter.isPublished = false;
-    }
+    filter.status = "published";
+  } else if (query.status) {
+    filter.status = query.status;
   }
 
   // Search courses by title
@@ -45,11 +40,9 @@ export const getAllCourses = async (user, query = {}) => {
   }
 
   // Filter courses by instructor
-if (query.instructorId) {
-  filter.instructorId = query.instructorId;
-}
-
-
+  if (query.instructorId) {
+    filter.instructorId = query.instructorId;
+  }
 
   // Sorting
   const allowedSortFields = ["createdAt", "updatedAt", "title"];
@@ -68,14 +61,14 @@ if (query.instructorId) {
     .limit(limit);
 
   return {
-  courses,
-  pagination: {
-    page,
-    limit,
-    totalRecords: totalCourses,
-    totalPages: Math.ceil(totalCourses / limit)
-  }
-};
+    courses,
+    pagination: {
+      page,
+      limit,
+      totalRecords: totalCourses,
+      totalPages: Math.ceil(totalCourses / limit)
+    }
+  };
 };
 
 // Get course by ID
@@ -111,7 +104,8 @@ export const updateCourse = async (courseId, updateData, instructorId) => {
     throw error;
   }
 
-  const allowedFields = ["title", "description", "isPublished", "status"];
+  const allowedFields = ["title", "description", "status"];
+
   for (const field of allowedFields) {
     if (updateData[field] !== undefined) {
       course[field] = updateData[field];
@@ -164,13 +158,14 @@ export const createLesson = async (courseId, lessonData, instructorId) => {
     throw error;
   }
 
-  const { title, content, order } = lessonData;
+  const { title, content, position } = lessonData;
 
   const lesson = await Lesson.create({
     courseId,
     title,
     content,
-    order
+    position,
+    order: position
   });
 
   return lesson;
@@ -214,7 +209,10 @@ export const getLessonsByCourse = async (courseId, user) => {
     }
   }
 
-  const lessons = await Lesson.find({ courseId }).sort({ order: 1 });
+  const lessons = await Lesson.find({ courseId }).sort({
+    position: 1,
+    order: 1
+  });
 
   return lessons;
 };

@@ -91,24 +91,27 @@ export const reviewSubmission = async (
     throw error;
   }
 
+  // Check instructor ownership
   if (course.instructorId.toString() !== instructorId.toString()) {
     const error = new Error("You are not the owner of this course");
     error.statusCode = 403;
     error.code = "FORBIDDEN";
     throw error;
   }
-// Check maximum marks allowed for this assignment
-if (marks > assignment.maxMarks) {
-  const error = new Error(
-    `Marks cannot exceed maximum marks (${assignment.maxMarks})`
-  );
-  error.statusCode = 400;
-  error.code = "INVALID_MARKS";
-  throw error;
-}
 
-submission.marks = marks;
-submission.feedback = feedback;
+  // Check maximum marks allowed
+  if (marks > assignment.maxMarks) {
+    const error = new Error(
+      `Marks cannot exceed maximum marks (${assignment.maxMarks})`
+    );
+    error.statusCode = 400;
+    error.code = "INVALID_MARKS";
+    throw error;
+  }
+
+  submission.marks = marks;
+  submission.feedback = feedback;
+  submission.status = "reviewed";
 
   await submission.save();
 

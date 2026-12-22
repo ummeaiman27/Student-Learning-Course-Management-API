@@ -1,7 +1,13 @@
 import Joi from "joi";
 
+// Existing API validation
 export const submitAssignmentValidation = Joi.object({
   assignmentId: Joi.string().hex().length(24).required(),
+  content: Joi.string().min(5).required()
+});
+
+// PDF API validation
+export const submitAssignmentByIdValidation = Joi.object({
   content: Joi.string().min(5).required()
 });
 

@@ -8,8 +8,10 @@ import {
 // Submit assignment
 export const submitAssignmentController = async (req, res, next) => {
   try {
+    const assignmentId = req.params.id || req.body.assignmentId;
+
     const submission = await submitAssignment(
-      req.body.assignmentId,
+      assignmentId,
       req.user._id,
       req.body.content
     );
@@ -44,12 +46,13 @@ export const reviewSubmissionController = async (req, res, next) => {
   }
 };
 
-
 // Get assignment submissions
 export const getAssignmentSubmissionsController = async (req, res, next) => {
   try {
+    const assignmentId = req.params.id || req.params.assignmentId;
+
     const submissions = await getAssignmentSubmissions(
-      req.params.assignmentId,
+      assignmentId,
       req.user._id
     );
 

@@ -12,12 +12,12 @@ export const enrollStudent = async (studentId, courseId) => {
     throw error;
   }
 
-  if (!course.isPublished) {
-    const error = new Error("Course is not published");
-    error.statusCode = 400;
-    error.code = "COURSE_NOT_PUBLISHED";
-    throw error;
-  }
+  if (course.status !== "published") {
+  const error = new Error("Course is not published");
+  error.statusCode = 400;
+  error.code = "COURSE_NOT_PUBLISHED";
+  throw error;
+}
 
   const existingEnrollment = await Enrollment.findOne({
     studentId,

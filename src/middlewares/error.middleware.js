@@ -23,11 +23,23 @@ export const errorHandler = (err, req, res, next) => {
 
   const status = err.statusCode || 500;
 
+  // Hide internal server error details
+  if (status >= 500) {
+    return res.status(500).json({
+      success: false,
+      message: "Internal Server Error",
+      error: {
+        code: "INTERNAL_ERROR"
+      }
+    });
+  }
+
+  // Client errors (400, 401, 403, 404, etc.)
   return res.status(status).json({
     success: false,
-    message: err.message || "Internal Server Error",
+    message: err.message || "Request failed",
     error: {
-      code: err.code || "INTERNAL_ERROR"
+      code: err.code || "REQUEST_ERROR"
     }
   });
 };

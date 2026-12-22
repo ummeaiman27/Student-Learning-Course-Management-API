@@ -1,4 +1,3 @@
-
 import Progress from "../models/Progress.js";
 import Enrollment from "../models/Enrollment.js";
 import Course from "../models/Course.js";
@@ -13,49 +12,75 @@ const checkEnrollment = async (studentId, courseId) => {
   if (!enrollment) {
     const error = new Error("You are not enrolled in this course");
     error.statusCode = 403;
+    error.code = "NOT_ENROLLED";
     throw error;
   }
 };
 
-export const getMyProgress = async (studentId) => {
-  return Progress.find({ studentId })
-    .populate("courseId", "title description")
-    .populate("completedLessons", "title order")
-    .populate("lastAccessedLesson", "title order");
-};
-
-export const getCourseProgress = async (studentId, courseId) => {
-  await checkEnrollment(studentId, courseId);
-
+// Build course-level summary from per-lesson records
+const buildCourseProgress = async (studentId, courseId) => {
   const course = await Course.findById(courseId);
 
   if (!course) {
     const error = new Error("Course not found");
     error.statusCode = 404;
+    error.code = "COURSE_NOT_FOUND";
     throw error;
   }
 
-  const progress = await Progress.findOne({
+  const records = await Progress.find({
     studentId,
-    courseId
+    courseId,
+    status: "completed"
   })
-    .populate("courseId", "title description")
-    .populate("completedLessons", "title order")
-    .populate("lastAccessedLesson", "title order");
+    .populate("lessonId", "title position order")
+    .sort({ completedAt: -1 });
 
-  if (!progress) {
-    return {
-      studentId,
-      courseId,
-      completedLessons: [],
-      progressPercentage: 0,
-      lastAccessedLesson: null
-    };
-  }
+  const totalLessons = await Lesson.countDocuments({ courseId });
 
-  return progress;
+  const completedLessons = records
+    .map((record) => record.lessonId)
+    .filter(Boolean);
+
+  const progressPercentage =
+    totalLessons === 0
+      ? 0
+      : Math.round((completedLessons.length / totalLessons) * 100);
+
+  return {
+    studentId,
+    courseId: {
+      _id: course._id,
+      title: course.title,
+      description: course.description
+    },
+    completedLessons,
+    progressPercentage,
+    lastAccessedLesson: completedLessons[0] || null
+  };
 };
 
+// Get logged-in student's progress
+export const getMyProgress = async (studentId) => {
+  const records = await Progress.find({ studentId }).distinct("courseId");
+
+  const progressList = await Promise.all(
+    records.map((courseId) =>
+      buildCourseProgress(studentId, courseId)
+    )
+  );
+
+  return progressList;
+};
+
+// Get progress of a particular course
+export const getCourseProgress = async (studentId, courseId) => {
+  await checkEnrollment(studentId, courseId);
+
+  return buildCourseProgress(studentId, courseId);
+};
+
+// Mark a lesson as completed
 export const markLessonCompleted = async (
   studentId,
   courseId,
@@ -71,45 +96,31 @@ export const markLessonCompleted = async (
   if (!lesson) {
     const error = new Error("Lesson not found in this course");
     error.statusCode = 404;
+    error.code = "LESSON_NOT_FOUND";
     throw error;
   }
 
-  const totalLessons = await Lesson.countDocuments({ courseId });
-
-  let progress = await Progress.findOne({
-    studentId,
-    courseId
-  });
-
-  if (!progress) {
-    progress = new Progress({
+  // Create one progress record per student per lesson
+  await Progress.findOneAndUpdate(
+    {
       studentId,
-      courseId,
-      completedLessons: []
-    });
-  }
-
-  const alreadyCompleted = progress.completedLessons.some(
-    (id) => id.toString() === lessonId.toString()
+      lessonId
+    },
+    {
+      $setOnInsert: {
+        studentId,
+        courseId,
+        lessonId,
+        status: "completed",
+        completedAt: new Date()
+      }
+    },
+    {
+      upsert: true,
+      new: true,
+      setDefaultsOnInsert: true
+    }
   );
 
-  if (!alreadyCompleted) {
-    progress.completedLessons.push(lessonId);
-  }
-
-  progress.lastAccessedLesson = lessonId;
-
-  progress.progressPercentage =
-    totalLessons === 0
-      ? 0
-      : Math.round(
-          (progress.completedLessons.length / totalLessons) * 100
-        );
-
-  await progress.save();
-
-  return Progress.findById(progress._id)
-    .populate("courseId", "title")
-    .populate("completedLessons", "title order")
-    .populate("lastAccessedLesson", "title order");
+  return buildCourseProgress(studentId, courseId);
 };

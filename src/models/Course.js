@@ -7,19 +7,18 @@ const courseSchema = new mongoose.Schema(
       required: true,
       trim: true
     },
+
     description: {
       type: String,
       required: true
     },
+
     instructorId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
       required: true
     },
-    isPublished: {
-      type: Boolean,
-      default: false
-    },
+
     status: {
       type: String,
       enum: ["draft", "published", "archived"],
@@ -30,7 +29,7 @@ const courseSchema = new mongoose.Schema(
 );
 
 // Indexes for faster course queries
-courseSchema.index({ isPublished: 1, createdAt: -1 });
+courseSchema.index({ status: 1, createdAt: -1 });
 courseSchema.index({ title: 1 });
 
 const Course = mongoose.model("Course", courseSchema);

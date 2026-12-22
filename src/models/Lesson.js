@@ -1,4 +1,3 @@
-
 import mongoose from "mongoose";
 
 const lessonSchema = new mongoose.Schema(
@@ -20,9 +19,15 @@ const lessonSchema = new mongoose.Schema(
       required: true
     },
 
-    order: {
+    position: {
       type: Number,
-      required: true
+      required: true,
+      min: 1
+    },
+
+    // Compatibility with older lesson records
+    order: {
+      type: Number
     }
   },
   {

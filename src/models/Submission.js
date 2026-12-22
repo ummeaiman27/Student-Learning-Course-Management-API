@@ -19,6 +19,12 @@ const submissionSchema = new mongoose.Schema(
       required: true
     },
 
+    status: {
+      type: String,
+      enum: ["submitted", "reviewed"],
+      default: "submitted"
+    },
+
     marks: {
       type: Number,
       default: null
@@ -26,7 +32,12 @@ const submissionSchema = new mongoose.Schema(
 
     feedback: {
       type: String,
-      default: ""
+      default: null
+    },
+
+    submittedAt: {
+      type: Date,
+      default: Date.now
     }
   },
   {

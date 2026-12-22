@@ -1,4 +1,3 @@
-
 import mongoose from "mongoose";
 
 const progressSchema = new mongoose.Schema(
@@ -15,24 +14,22 @@ const progressSchema = new mongoose.Schema(
       required: true
     },
 
-    completedLessons: [
-      {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "Lesson"
-      }
-    ],
-
-    progressPercentage: {
-      type: Number,
-      default: 0,
-      min: 0,
-      max: 100
-    },
-
-    lastAccessedLesson: {
+    lessonId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "Lesson",
-      default: null
+      required: true
+    },
+
+    status: {
+      type: String,
+      enum: ["completed"],
+      default: "completed",
+      required: true
+    },
+
+    completedAt: {
+      type: Date,
+      default: Date.now
     }
   },
   {
@@ -40,8 +37,9 @@ const progressSchema = new mongoose.Schema(
   }
 );
 
+// One progress record per student per lesson
 progressSchema.index(
-  { studentId: 1, courseId: 1 },
+  { studentId: 1, lessonId: 1 },
   { unique: true }
 );
 

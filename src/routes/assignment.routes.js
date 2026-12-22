@@ -1,4 +1,3 @@
-
 import express from "express";
 
 import {
@@ -7,21 +6,30 @@ import {
   getCourseAssignmentsController
 } from "../controllers/assignment.controller.js";
 
+import {
+  submitAssignmentController,
+  getAssignmentSubmissionsController
+} from "../controllers/submission.controller.js";
 
 import { protect } from "../middlewares/auth.middleware.js";
 import { authorize } from "../middlewares/authorize.middleware.js";
 
-import { createAssignmentValidation } from "../validations/assignment.validation.js";
+import {
+  createAssignmentValidation
+} from "../validations/assignment.validation.js";
+
+import {
+  submitAssignmentByIdValidation
+} from "../validations/submission.validation.js";
+
 import { validate } from "../middlewares/validate.middleware.js";
-
 import { validateObjectId } from "../middlewares/validateObjectId.middleware.js";
-
 
 const router = express.Router();
 
 router.use(protect);
 
-// Only instructors can create assignments
+// Create assignment (existing API)
 router.post(
   "/",
   authorize("instructor"),
@@ -29,7 +37,24 @@ router.post(
   createAssignmentController
 );
 
-// Get all assignments of a course
+// PDF: Student submits assignment
+router.post(
+  "/:id/submissions",
+  authorize("student"),
+  validateObjectId(),
+  validate(submitAssignmentByIdValidation),
+  submitAssignmentController
+);
+
+// PDF: Instructor views assignment submissions
+router.get(
+  "/:id/submissions",
+  authorize("instructor"),
+  validateObjectId(),
+  getAssignmentSubmissionsController
+);
+
+// Get assignments of a course (existing API)
 router.get(
   "/course/:courseId",
   validateObjectId("courseId"),
@@ -42,7 +67,5 @@ router.get(
   validateObjectId(),
   getAssignmentByIdController
 );
-
-
 
 export default router;
