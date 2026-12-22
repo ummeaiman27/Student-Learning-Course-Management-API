@@ -1,3 +1,4 @@
+
 import express from "express";
 
 import {
@@ -16,25 +17,51 @@ import { getMyResultsController } from "../controllers/submission.controller.js"
 import { protect } from "../middlewares/auth.middleware.js";
 import { authorize } from "../middlewares/authorize.middleware.js";
 import { validateObjectId } from "../middlewares/validateObjectId.middleware.js";
+import { validate } from "../middlewares/validate.middleware.js";
+
+import {
+  createUserValidation,
+  updateUserValidation,
+  updateMyProfileValidation
+} from "../validations/user.validation.js";
 
 const router = express.Router();
 
 router.use(protect);
 
-// Student routes
+// Profile routes
 router.get("/profile", getMyProfileController);
-router.patch("/profile", updateMyProfileController);
+
+router.patch(
+  "/profile",
+  validate(updateMyProfileValidation),
+  updateMyProfileController
+);
+
+// Student routes
 router.get("/my-courses", authorize("student"), getMyCoursesController);
 router.get("/my-results", authorize("student"), getMyResultsController);
 
 // Admin routes
 router.use(authorize("admin"));
 
-router.post("/", createUserController);
+router.post(
+  "/",
+  validate(createUserValidation),
+  createUserController
+);
+
 router.get("/", getAllUsersController);
 
 router.get("/:id", validateObjectId(), getUserByIdController);
-router.patch("/:id", validateObjectId(), updateUserController);
+
+router.patch(
+  "/:id",
+  validateObjectId(),
+  validate(updateUserValidation),
+  updateUserController
+);
+
 router.delete("/:id", validateObjectId(), deleteUserController);
 
 export default router;

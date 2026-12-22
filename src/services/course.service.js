@@ -72,9 +72,10 @@ export const getAllCourses = async (user, query = {}) => {
 };
 
 // Get course by ID
-export const getCourseById = async (courseId) => {
-  const course = await Course.findById(courseId)
-    .populate("instructorId", "name email");
+// Get course by ID
+// Get course by ID
+export const getCourseById = async (courseId, user) => {
+  const course = await Course.findById(courseId);
 
   if (!course) {
     const error = new Error("Course not found");
@@ -82,6 +83,27 @@ export const getCourseById = async (courseId) => {
     error.code = "COURSE_NOT_FOUND";
     throw error;
   }
+
+  // Students can only access published courses
+  if (user.role === "student" && course.status !== "published") {
+    const error = new Error("Course not found");
+    error.statusCode = 404;
+    error.code = "COURSE_NOT_FOUND";
+    throw error;
+  }
+
+  // Instructors can only access their own courses
+  if (
+    user.role === "instructor" &&
+    course.instructorId.toString() !== user._id.toString()
+  ) {
+    const error = new Error("Course not found");
+    error.statusCode = 404;
+    error.code = "COURSE_NOT_FOUND";
+    throw error;
+  }
+
+  await course.populate("instructorId", "name email");
 
   return course;
 };

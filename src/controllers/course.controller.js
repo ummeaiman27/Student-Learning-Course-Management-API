@@ -25,7 +25,10 @@ export const createCourseController = async (req, res, next) => {
 // Get all courses with pagination
 export const getAllCoursesController = async (req, res, next) => {
   try {
-    const result = await getAllCourses(req.user, req.query);
+    const result = await getAllCourses(
+      req.user,
+      req.validatedQuery
+    );
 
     return res.status(200).json({
       success: true,
@@ -41,7 +44,7 @@ export const getAllCoursesController = async (req, res, next) => {
 // Get course by ID
 export const getCourseByIdController = async (req, res, next) => {
   try {
-    const course = await getCourseById(req.params.id);
+    const course = await getCourseById(req.params.id, req.user);
 
     return res.status(200).json({
       success: true,

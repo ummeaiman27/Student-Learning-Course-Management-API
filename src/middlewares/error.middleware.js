@@ -21,6 +21,7 @@ export const errorHandler = (err, req, res, next) => {
     });
   }
 
+  
   const status = err.statusCode || 500;
 
   // Hide internal server error details

@@ -1,3 +1,4 @@
+
 import Progress from "../models/Progress.js";
 import Enrollment from "../models/Enrollment.js";
 import Course from "../models/Course.js";
@@ -117,7 +118,7 @@ export const markLessonCompleted = async (
     },
     {
       upsert: true,
-      new: true,
+      returnDocument: "after",
       setDefaultsOnInsert: true
     }
   );
