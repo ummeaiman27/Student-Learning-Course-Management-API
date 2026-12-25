@@ -1,3 +1,4 @@
+
 import Submission from "../models/Submission.js";
 import Assignment from "../models/Assignment.js";
 import Enrollment from "../models/Enrollment.js";
@@ -14,14 +15,15 @@ export const submitAssignment = async (assignmentId, studentId, content) => {
     throw error;
   }
 
-  // Check enrollment
+  // Check active enrollment
   const enrollment = await Enrollment.findOne({
     studentId,
-    courseId: assignment.courseId
+    courseId: assignment.courseId,
+    status: "active"
   });
 
   if (!enrollment) {
-    const error = new Error("You are not enrolled in this course");
+    const error = new Error("You are not actively enrolled in this course");
     error.statusCode = 403;
     error.code = "NOT_ENROLLED";
     throw error;
@@ -128,6 +130,7 @@ export const getAssignmentSubmissions = async (
   if (!assignment) {
     const error = new Error("Assignment not found");
     error.statusCode = 404;
+    error.code = "ASSIGNMENT_NOT_FOUND";
     throw error;
   }
 
@@ -136,6 +139,7 @@ export const getAssignmentSubmissions = async (
   if (!course) {
     const error = new Error("Course not found");
     error.statusCode = 404;
+    error.code = "COURSE_NOT_FOUND";
     throw error;
   }
 
@@ -143,6 +147,7 @@ export const getAssignmentSubmissions = async (
   if (course.instructorId.toString() !== instructorId.toString()) {
     const error = new Error("You are not the owner of this course");
     error.statusCode = 403;
+    error.code = "FORBIDDEN";
     throw error;
   }
 

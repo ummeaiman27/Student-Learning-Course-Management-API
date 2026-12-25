@@ -1,3 +1,4 @@
+
 import Enrollment from "../models/Enrollment.js";
 import Course from "../models/Course.js";
 
@@ -13,11 +14,11 @@ export const enrollStudent = async (studentId, courseId) => {
   }
 
   if (course.status !== "published") {
-  const error = new Error("Course is not published");
-  error.statusCode = 400;
-  error.code = "COURSE_NOT_PUBLISHED";
-  throw error;
-}
+    const error = new Error("Course is not published");
+    error.statusCode = 400;
+    error.code = "COURSE_NOT_PUBLISHED";
+    throw error;
+  }
 
   const existingEnrollment = await Enrollment.findOne({
     studentId,
@@ -25,6 +26,12 @@ export const enrollStudent = async (studentId, courseId) => {
   });
 
   if (existingEnrollment) {
+    if (existingEnrollment.status === "cancelled") {
+      existingEnrollment.status = "active";
+      await existingEnrollment.save();
+      return existingEnrollment;
+    }
+
     const error = new Error("Already enrolled in this course");
     error.statusCode = 409;
     error.code = "ALREADY_ENROLLED";
@@ -41,14 +48,16 @@ export const enrollStudent = async (studentId, courseId) => {
 
 // Get student's enrolled courses
 export const getMyCourses = async (studentId) => {
-  const enrollments = await Enrollment.find({ studentId })
-    .populate({
-      path: "courseId",
-      populate: {
-        path: "instructorId",
-        select: "name email"
-      }
-    });
+  const enrollments = await Enrollment.find({
+    studentId,
+    status: { $in: ["active", "completed"] }
+  }).populate({
+    path: "courseId",
+    populate: {
+      path: "instructorId",
+      select: "name email"
+    }
+  });
 
   return enrollments;
 };

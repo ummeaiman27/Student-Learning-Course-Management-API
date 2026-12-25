@@ -1,3 +1,4 @@
+
 export const errorHandler = (err, req, res, next) => {
   // Duplicate key error
   if (err.code === 11000) {
@@ -21,7 +22,20 @@ export const errorHandler = (err, req, res, next) => {
     });
   }
 
-  
+  // Mongoose validation error
+  if (err.name === "ValidationError") {
+    return res.status(400).json({
+      success: false,
+      message: "Database validation failed",
+      error: {
+        code: "VALIDATION_ERROR",
+        details: Object.values(err.errors).map(
+          (error) => error.message
+        )
+      }
+    });
+  }
+
   const status = err.statusCode || 500;
 
   // Hide internal server error details
@@ -35,7 +49,7 @@ export const errorHandler = (err, req, res, next) => {
     });
   }
 
-  // Client errors (400, 401, 403, 404, etc.)
+  // Client errors
   return res.status(status).json({
     success: false,
     message: err.message || "Request failed",

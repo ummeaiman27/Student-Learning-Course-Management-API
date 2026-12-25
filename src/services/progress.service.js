@@ -7,11 +7,12 @@ import Lesson from "../models/Lesson.js";
 const checkEnrollment = async (studentId, courseId) => {
   const enrollment = await Enrollment.findOne({
     studentId,
-    courseId
+    courseId,
+    status: "active"
   });
 
   if (!enrollment) {
-    const error = new Error("You are not enrolled in this course");
+    const error = new Error("You are not actively enrolled in this course");
     error.statusCode = 403;
     error.code = "NOT_ENROLLED";
     throw error;
@@ -63,10 +64,13 @@ const buildCourseProgress = async (studentId, courseId) => {
 
 // Get logged-in student's progress
 export const getMyProgress = async (studentId) => {
-  const records = await Progress.find({ studentId }).distinct("courseId");
+  const courseIds = await Enrollment.find({
+    studentId,
+    status: "active"
+  }).distinct("courseId");
 
   const progressList = await Promise.all(
-    records.map((courseId) =>
+    courseIds.map((courseId) =>
       buildCourseProgress(studentId, courseId)
     )
   );
