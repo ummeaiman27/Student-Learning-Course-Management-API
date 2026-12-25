@@ -27,18 +27,21 @@ export const registerUser = async (userData) => {
   return safeUser;
 };
 
+
 export const loginUser = async (email, password) => {
   const user = await User.findOne({ email });
 
   if (!user || !(await user.comparePassword(password))) {
     const error = new Error("Invalid email or password");
     error.statusCode = 401;
+    error.code = "INVALID_CREDENTIALS";
     throw error;
   }
 
   if (!user.isActive) {
     const error = new Error("Account is inactive");
     error.statusCode = 403;
+    error.code = "ACCOUNT_INACTIVE";
     throw error;
   }
 

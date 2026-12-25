@@ -9,6 +9,7 @@ export const createUser = async (userData) => {
   if (existingUser) {
     const error = new Error("User already exists");
     error.statusCode = 409;
+    error.code = "USER_ALREADY_EXISTS";
     throw error;
   }
 
@@ -35,6 +36,7 @@ export const getUserById = async (userId) => {
   if (!user) {
     const error = new Error("User not found");
     error.statusCode = 404;
+    error.code = "USER_NOT_FOUND";
     throw error;
   }
 
@@ -47,7 +49,21 @@ export const updateUser = async (userId, updateData) => {
   if (!user) {
     const error = new Error("User not found");
     error.statusCode = 404;
+    error.code = "USER_NOT_FOUND";
     throw error;
+  }
+
+  if (updateData.email && updateData.email !== user.email) {
+    const existingUser = await User.findOne({
+      email: updateData.email
+    });
+
+    if (existingUser) {
+      const error = new Error("Email already in use");
+      error.statusCode = 409;
+      error.code = "EMAIL_ALREADY_IN_USE";
+      throw error;
+    }
   }
 
   const allowedFields = ["name", "email", "role", "isActive"];
@@ -76,18 +92,23 @@ export const deleteUser = async (userId) => {
   if (!user) {
     const error = new Error("User not found");
     error.statusCode = 404;
+    error.code = "USER_NOT_FOUND";
     throw error;
   }
 
-  return user;
+  const safeUser = user.toObject();
+  delete safeUser.passwordHash;
+
+  return safeUser;
 };
 
 export const getMyProfile = async (userId) => {
-  const user = await User.findById(userId).select("-passwordHash");
+  const user = await User.findById(userId).select("-passwordHash -password");
 
   if (!user) {
     const error = new Error("User not found");
     error.statusCode = 404;
+    error.code = "USER_NOT_FOUND";
     throw error;
   }
 
@@ -100,10 +121,10 @@ export const updateMyProfile = async (userId, updateData) => {
   if (!user) {
     const error = new Error("User not found");
     error.statusCode = 404;
+    error.code = "USER_NOT_FOUND";
     throw error;
   }
 
-  // Users can update only their own name and email
   if (updateData.name !== undefined) {
     user.name = updateData.name;
   }
@@ -117,6 +138,7 @@ export const updateMyProfile = async (userId, updateData) => {
     if (existingUser) {
       const error = new Error("Email already in use");
       error.statusCode = 409;
+      error.code = "EMAIL_ALREADY_IN_USE";
       throw error;
     }
 

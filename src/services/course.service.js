@@ -1,6 +1,10 @@
 import Course from "../models/Course.js";
 import Lesson from "../models/Lesson.js";
 import Enrollment from "../models/Enrollment.js";
+import Assignment from "../models/Assignment.js";
+import Progress from "../models/Progress.js";
+import Submission from "../models/Submission.js";
+
 
 // Create course
 export const createCourse = async (courseData, instructorId) => {
@@ -157,6 +161,37 @@ export const deleteCourse = async (courseId, instructorId) => {
     throw error;
   }
 
+  const [lessonCount, enrollmentCount, assignments, progressCount] =
+  await Promise.all([
+    Lesson.countDocuments({ courseId }),
+    Enrollment.countDocuments({ courseId }),
+    Assignment.find({ courseId }).select("_id"),
+    Progress.countDocuments({ courseId })
+  ]);
+
+const assignmentIds = assignments.map((assignment) => assignment._id);
+
+const submissionCount = assignmentIds.length
+  ? await Submission.countDocuments({
+      assignmentId: { $in: assignmentIds }
+    })
+  : 0;
+
+if (
+  lessonCount > 0 ||
+  enrollmentCount > 0 ||
+  assignments.length > 0 ||
+  progressCount > 0 ||
+  submissionCount > 0
+) {
+  const error = new Error(
+    "Cannot delete course because related records exist"
+  );
+  error.statusCode = 409;
+  error.code = "COURSE_HAS_DEPENDENCIES";
+  throw error;
+}
+
   await course.deleteOne();
 
   return course;
@@ -217,19 +252,29 @@ export const getLessonsByCourse = async (courseId, user) => {
     throw error;
   }
 
-  if (isStudent) {
-    const enrollment = await Enrollment.findOne({
-      studentId: user._id,
-      courseId
-    });
-
-    if (!enrollment) {
-      const error = new Error("You are not enrolled in this course");
-      error.statusCode = 403;
-      error.code = "NOT_ENROLLED";
-      throw error;
-    }
+ if (isStudent) {
+  // Students can only access published courses
+  if (course.status !== "published") {
+    const error = new Error("Course not found");
+    error.statusCode = 404;
+    error.code = "COURSE_NOT_FOUND";
+    throw error;
   }
+
+  // Students must have an active enrollment
+  const enrollment = await Enrollment.findOne({
+    studentId: user._id,
+    courseId,
+    status: "active"
+  });
+
+  if (!enrollment) {
+    const error = new Error("You are not actively enrolled in this course");
+    error.statusCode = 403;
+    error.code = "NOT_ENROLLED";
+    throw error;
+  }
+}
 
   const lessons = await Lesson.find({ courseId }).sort({
     position: 1,
