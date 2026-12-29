@@ -1,7 +1,12 @@
 
-const Course = require('../models/Course');
+const {
+    createCourseService,
+    getAllCoursesService,
+    getCourseByIdService,
+    updateCourseService,
+    deleteCourseService
+} = require('../services/courseService');
 
-// Create a new course
 const createCourse = async (req, res) => {
     try {
         const { title, description, instructor } = req.body;
@@ -13,7 +18,7 @@ const createCourse = async (req, res) => {
             });
         }
 
-        const newCourse = await Course.create({
+        const newCourse = await createCourseService({
             title,
             description,
             instructor
@@ -28,16 +33,14 @@ const createCourse = async (req, res) => {
     } catch (error) {
         res.status(500).json({
             success: false,
-            message: 'Error creating course',
-            error: error.message
+            message: 'Error creating course'
         });
     }
 };
 
-// Get all courses
 const getAllCourses = async (req, res) => {
     try {
-        const courses = await Course.find();
+        const courses = await getAllCoursesService();
 
         res.status(200).json({
             success: true,
@@ -49,16 +52,14 @@ const getAllCourses = async (req, res) => {
     } catch (error) {
         res.status(500).json({
             success: false,
-            message: 'Error retrieving courses',
-            error: error.message
+            message: 'Error retrieving courses'
         });
     }
 };
 
-// Get course by ID
 const getCourseById = async (req, res) => {
     try {
-        const course = await Course.findById(req.params.id);
+        const course = await getCourseByIdService(req.params.id);
 
         if (!course) {
             return res.status(404).json({
@@ -76,13 +77,11 @@ const getCourseById = async (req, res) => {
     } catch (error) {
         res.status(500).json({
             success: false,
-            message: 'Error retrieving course',
-            error: error.message
+            message: 'Error retrieving course'
         });
     }
 };
 
-// Update course
 const updateCourse = async (req, res) => {
     try {
         const { title, description, instructor } = req.body;
@@ -94,10 +93,9 @@ const updateCourse = async (req, res) => {
             });
         }
 
-        const updatedCourse = await Course.findByIdAndUpdate(
+        const updatedCourse = await updateCourseService(
             req.params.id,
-            { title, description, instructor },
-            { new: true, runValidators: true }
+            { title, description, instructor }
         );
 
         if (!updatedCourse) {
@@ -116,16 +114,14 @@ const updateCourse = async (req, res) => {
     } catch (error) {
         res.status(500).json({
             success: false,
-            message: 'Error updating course',
-            error: error.message
+            message: 'Error updating course'
         });
     }
 };
 
-// Delete course
 const deleteCourse = async (req, res) => {
     try {
-        const deletedCourse = await Course.findByIdAndDelete(req.params.id);
+        const deletedCourse = await deleteCourseService(req.params.id);
 
         if (!deletedCourse) {
             return res.status(404).json({
@@ -143,8 +139,7 @@ const deleteCourse = async (req, res) => {
     } catch (error) {
         res.status(500).json({
             success: false,
-            message: 'Error deleting course',
-            error: error.message
+            message: 'Error deleting course'
         });
     }
 };

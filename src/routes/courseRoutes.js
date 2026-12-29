@@ -1,7 +1,9 @@
-
 const express = require('express');
-
 const router = express.Router();
+
+const authMiddleware = require('../middlewares/authMiddleware');
+const roleMiddleware = require('../middlewares/roleMiddleware');
+const validateMiddleware = require('../middlewares/validateMiddleware');
 
 const {
     createCourse,
@@ -11,14 +13,45 @@ const {
     deleteCourse
 } = require('../controllers/courseController');
 
-router.post('/', createCourse);
+const {
+    createCourseSchema,
+    updateCourseSchema,
+    courseIdParamSchema
+} = require('../validators/courseValidator');
 
-router.get('/', getAllCourses);
+router.post(
+    '/',
+    authMiddleware,
+    roleMiddleware('instructor', 'admin'),
+    validateMiddleware(createCourseSchema),
+    createCourse
+);
 
-router.get('/:id', getCourseById);
 
-router.patch('/:id', updateCourse);
+router.get('/', authMiddleware, getAllCourses);
 
-router.delete('/:id', deleteCourse);
+router.get(
+    '/:id',
+    authMiddleware,
+    validateMiddleware(courseIdParamSchema, 'params'),
+    getCourseById
+);
+
+router.patch(
+    '/:id',
+    authMiddleware,
+    roleMiddleware('instructor', 'admin'),
+    validateMiddleware(courseIdParamSchema, 'params'),
+    validateMiddleware(updateCourseSchema),
+    updateCourse
+);
+
+router.delete(
+    '/:id',
+    authMiddleware,
+    roleMiddleware('instructor', 'admin'),
+    validateMiddleware(courseIdParamSchema, 'params'),
+    deleteCourse
+);
 
 module.exports = router;

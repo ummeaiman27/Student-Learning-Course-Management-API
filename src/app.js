@@ -1,13 +1,20 @@
+
 const express = require('express');
 
 const app = express();
 
 const courseRoutes = require('./routes/courseRoutes');
+const authRoutes = require('./routes/authRoutes');
+const enrollmentRoutes = require('./routes/enrollmentRoutes');
+const lessonRoutes = require('./routes/lessonRoutes');
+const assignmentRoutes = require('./routes/assignmentRoutes');
+const submissionRoutes = require('./routes/submissionRoutes');
+const progressRoutes = require('./routes/progressRoutes');
+const userRoutes = require('./routes/userRoutes');
+const errorMiddleware = require('./middlewares/errorMiddleware');
 
-// Middleware
 app.use(express.json());
 
-// Health check API
 app.get('/health', (req, res) => {
     res.status(200).json({
         success: true,
@@ -15,7 +22,22 @@ app.get('/health', (req, res) => {
     });
 });
 
-// Course routes
 app.use('/api/courses', courseRoutes);
+
+app.use('/api/auth', authRoutes);
+
+app.use('/api/enrollments', enrollmentRoutes);
+
+app.use('/api/lessons', lessonRoutes);
+
+app.use('/api/assignments', assignmentRoutes);
+
+app.use('/api/assignments', submissionRoutes);
+
+app.use('/api/progress', progressRoutes);
+
+app.use('/api/users', userRoutes);
+
+app.use(errorMiddleware);
 
 module.exports = app;
