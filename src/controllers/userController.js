@@ -1,6 +1,7 @@
+
 const User = require('../models/User');
 
-const getMyProfile = async (req, res) => {
+const getMyProfile = async (req, res, next) => {
     try {
         const user = await User.findById(req.user.id).select('-password');
 
@@ -18,15 +19,11 @@ const getMyProfile = async (req, res) => {
         });
 
     } catch (error) {
-        res.status(500).json({
-            success: false,
-            message: 'Failed to retrieve profile'
-        });
+        next(error);
     }
 };
 
-
-const updateMyProfile = async (req, res) => {
+const updateMyProfile = async (req, res, next) => {
     try {
         const { name, email } = req.body;
 
@@ -77,13 +74,9 @@ const updateMyProfile = async (req, res) => {
             });
         }
 
-        res.status(500).json({
-            success: false,
-            message: 'Failed to update profile'
-        });
+        next(error);
     }
 };
-
 
 module.exports = {
     getMyProfile,

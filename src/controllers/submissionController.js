@@ -8,7 +8,7 @@ const {
     getMyResultsService
 } = require('../services/submissionService');
 
-const createSubmission = async (req, res) => {
+const createSubmission = async (req, res, next) => {
     try {
         const { content } = req.body;
         const { assignmentId } = req.params;
@@ -68,14 +68,11 @@ const createSubmission = async (req, res) => {
             });
         }
 
-        res.status(500).json({
-            success: false,
-            message: 'Error submitting assignment'
-        });
+        next(error);
     }
 };
 
-const getAssignmentSubmissions = async (req, res) => {
+const getAssignmentSubmissions = async (req, res, next) => {
     try {
         const { assignmentId } = req.params;
 
@@ -103,14 +100,11 @@ const getAssignmentSubmissions = async (req, res) => {
         });
 
     } catch (error) {
-        res.status(500).json({
-            success: false,
-            message: 'Error retrieving assignment submissions'
-        });
+        next(error);
     }
 };
 
-const reviewSubmission = async (req, res) => {
+const reviewSubmission = async (req, res, next) => {
     try {
         const { submissionId } = req.params;
         const { marks, feedback } = req.body;
@@ -156,14 +150,11 @@ const reviewSubmission = async (req, res) => {
         });
 
     } catch (error) {
-        res.status(500).json({
-            success: false,
-            message: 'Error reviewing submission'
-        });
+        next(error);
     }
 };
 
-const getMyResults = async (req, res) => {
+const getMyResults = async (req, res, next) => {
     try {
         const submissions = await getMyResultsService(req.user.id);
 
@@ -175,10 +166,7 @@ const getMyResults = async (req, res) => {
         });
 
     } catch (error) {
-        res.status(500).json({
-            success: false,
-            message: 'Error retrieving student results'
-        });
+        next(error);
     }
 };
 

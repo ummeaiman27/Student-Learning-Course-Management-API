@@ -3,7 +3,7 @@ const User = require('../models/User');
 const bcrypt = require('bcrypt');
 const generateToken = require('../utils/generateToken');
 
-const registerUser = async (req, res) => {
+const registerUser = async (req, res, next) => {
     try {
         const { name, password } = req.body;
         const email = req.body.email?.trim().toLowerCase();
@@ -44,14 +44,11 @@ const registerUser = async (req, res) => {
         });
 
     } catch (error) {
-        res.status(500).json({
-            success: false,
-            message: 'Error registering user'
-        });
+        next(error);
     }
 };
 
-const loginUser = async (req, res) => {
+const loginUser = async (req, res, next) => {
     try {
         const email = req.body.email?.trim().toLowerCase();
         const { password } = req.body;
@@ -85,10 +82,11 @@ const loginUser = async (req, res) => {
         }
 
         if (!process.env.JWT_SECRET) {
-            return res.status(500).json({
-                success: false,
-                message: 'Server authentication configuration error'
-            });
+            const error = new Error(
+                'Server authentication configuration error'
+            );
+            error.statusCode = 500;
+            return next(error);
         }
 
         const token = generateToken(user);
@@ -106,10 +104,7 @@ const loginUser = async (req, res) => {
         });
 
     } catch (error) {
-        res.status(500).json({
-            success: false,
-            message: 'Error logging in'
-        });
+        next(error);
     }
 };
 

@@ -6,7 +6,7 @@ const {
     getMyProgressService
 } = require('../services/progressService');
 
-const completeLesson = async (req, res) => {
+const completeLesson = async (req, res, next) => {
     try {
         const { courseId, lessonId } = req.params;
 
@@ -61,14 +61,11 @@ const completeLesson = async (req, res) => {
         });
 
     } catch (error) {
-        res.status(500).json({
-            success: false,
-            message: 'Error updating student progress'
-        });
+        next(error);
     }
 };
 
-const getMyProgress = async (req, res) => {
+const getMyProgress = async (req, res, next) => {
     try {
         const progress = await getMyProgressService(req.user.id);
 
@@ -80,10 +77,7 @@ const getMyProgress = async (req, res) => {
         });
 
     } catch (error) {
-        res.status(500).json({
-            success: false,
-            message: 'Error retrieving student progress'
-        });
+        next(error);
     }
 };
 

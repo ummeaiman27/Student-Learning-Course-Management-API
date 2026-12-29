@@ -7,7 +7,7 @@ const {
     getCourseLessonsService
 } = require('../services/lessonService');
 
-const createLesson = async (req, res) => {
+const createLesson = async (req, res, next) => {
     try {
         const { courseId, title, content, videoUrl, order } = req.body;
 
@@ -47,14 +47,11 @@ const createLesson = async (req, res) => {
             });
         }
 
-        res.status(500).json({
-            success: false,
-            message: 'Error creating lesson'
-        });
+        next(error);
     }
 };
 
-const getCourseLessons = async (req, res) => {
+const getCourseLessons = async (req, res, next) => {
     try {
         const { courseId } = req.params;
 
@@ -96,10 +93,7 @@ const getCourseLessons = async (req, res) => {
         });
 
     } catch (error) {
-        res.status(500).json({
-            success: false,
-            message: 'Error retrieving course lessons'
-        });
+        next(error);
     }
 };
 

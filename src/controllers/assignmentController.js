@@ -7,7 +7,7 @@ const {
     getCourseAssignmentsService
 } = require('../services/assignmentService');
 
-const createAssignment = async (req, res) => {
+const createAssignment = async (req, res, next) => {
     try {
         const {
             courseId,
@@ -58,14 +58,11 @@ const createAssignment = async (req, res) => {
         });
 
     } catch (error) {
-        res.status(500).json({
-            success: false,
-            message: 'Error creating assignment'
-        });
+        next(error);
     }
 };
 
-const getCourseAssignments = async (req, res) => {
+const getCourseAssignments = async (req, res, next) => {
     try {
         const { courseId } = req.params;
 
@@ -108,10 +105,7 @@ const getCourseAssignments = async (req, res) => {
         });
 
     } catch (error) {
-        res.status(500).json({
-            success: false,
-            message: 'Error retrieving course assignments'
-        });
+        next(error);
     }
 };
 

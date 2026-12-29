@@ -7,7 +7,7 @@ const {
     deleteCourseService
 } = require('../services/courseService');
 
-const createCourse = async (req, res) => {
+const createCourse = async (req, res, next) => {
     try {
         const { title, description, instructor } = req.body;
 
@@ -31,14 +31,11 @@ const createCourse = async (req, res) => {
         });
 
     } catch (error) {
-        res.status(500).json({
-            success: false,
-            message: 'Error creating course'
-        });
+        next(error);
     }
 };
 
-const getAllCourses = async (req, res) => {
+const getAllCourses = async (req, res, next) => {
     try {
         const courses = await getAllCoursesService();
 
@@ -50,14 +47,11 @@ const getAllCourses = async (req, res) => {
         });
 
     } catch (error) {
-        res.status(500).json({
-            success: false,
-            message: 'Error retrieving courses'
-        });
+        next(error);
     }
 };
 
-const getCourseById = async (req, res) => {
+const getCourseById = async (req, res, next) => {
     try {
         const course = await getCourseByIdService(req.params.id);
 
@@ -75,14 +69,11 @@ const getCourseById = async (req, res) => {
         });
 
     } catch (error) {
-        res.status(500).json({
-            success: false,
-            message: 'Error retrieving course'
-        });
+        next(error);
     }
 };
 
-const updateCourse = async (req, res) => {
+const updateCourse = async (req, res, next) => {
     try {
         const { title, description, instructor } = req.body;
 
@@ -112,14 +103,11 @@ const updateCourse = async (req, res) => {
         });
 
     } catch (error) {
-        res.status(500).json({
-            success: false,
-            message: 'Error updating course'
-        });
+        next(error);
     }
 };
 
-const deleteCourse = async (req, res) => {
+const deleteCourse = async (req, res, next) => {
     try {
         const deletedCourse = await deleteCourseService(req.params.id);
 
@@ -137,10 +125,7 @@ const deleteCourse = async (req, res) => {
         });
 
     } catch (error) {
-        res.status(500).json({
-            success: false,
-            message: 'Error deleting course'
-        });
+        next(error);
     }
 };
 

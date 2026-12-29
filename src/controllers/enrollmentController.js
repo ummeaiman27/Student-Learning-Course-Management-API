@@ -1,4 +1,3 @@
-
 const mongoose = require('mongoose');
 
 const {
@@ -7,7 +6,7 @@ const {
     getCourseEnrollmentsService
 } = require('../services/enrollmentService');
 
-const enrollInCourse = async (req, res) => {
+const enrollInCourse = async (req, res, next) => {
     try {
         const { courseId } = req.body;
 
@@ -51,14 +50,11 @@ const enrollInCourse = async (req, res) => {
             });
         }
 
-        res.status(500).json({
-            success: false,
-            message: 'Error enrolling in course'
-        });
+        next(error);
     }
 };
 
-const getMyEnrollments = async (req, res) => {
+const getMyEnrollments = async (req, res, next) => {
     try {
         const enrollments = await getMyEnrollmentsService(req.user.id);
 
@@ -70,14 +66,11 @@ const getMyEnrollments = async (req, res) => {
         });
 
     } catch (error) {
-        res.status(500).json({
-            success: false,
-            message: 'Error retrieving enrolled courses'
-        });
+        next(error);
     }
 };
 
-const getCourseEnrollments = async (req, res) => {
+const getCourseEnrollments = async (req, res, next) => {
     try {
         const { courseId } = req.params;
 
@@ -105,10 +98,7 @@ const getCourseEnrollments = async (req, res) => {
         });
 
     } catch (error) {
-        res.status(500).json({
-            success: false,
-            message: 'Error retrieving course enrollments'
-        });
+        next(error);
     }
 };
 
