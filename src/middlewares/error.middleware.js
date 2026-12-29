@@ -1,5 +1,11 @@
 
 export const errorHandler = (err, req, res, next) => {
+
+  // If response has already been sent
+  if (res.headersSent) {
+    return next(err);
+  }
+
   // Duplicate key error
   if (err.code === 11000) {
     return res.status(409).json({
@@ -36,10 +42,22 @@ export const errorHandler = (err, req, res, next) => {
     });
   }
 
-  const status = err.statusCode || 500;
+  // Invalid JSON request body
+  if (err.type === "entity.parse.failed") {
+    return res.status(400).json({
+      success: false,
+      message: "Invalid JSON format",
+      error: {
+        code: "INVALID_JSON"
+      }
+    });
+  }
 
-  // Hide internal server error details
-  if (status >= 500) {
+  // Determine HTTP status
+  const status = err.statusCode || err.status || 500;
+
+  // Internal server errors
+  if (status >= 500 || status < 400) {
     return res.status(500).json({
       success: false,
       message: "Internal Server Error",
@@ -49,7 +67,7 @@ export const errorHandler = (err, req, res, next) => {
     });
   }
 
-  // Client errors
+  // Other client errors
   return res.status(status).json({
     success: false,
     message: err.message || "Request failed",

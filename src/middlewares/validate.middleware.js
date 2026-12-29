@@ -1,3 +1,4 @@
+
 export const validate = (schema, property = "body") => {
   return (req, res, next) => {
     const { error, value } = schema.validate(req[property], {
@@ -9,7 +10,12 @@ export const validate = (schema, property = "body") => {
       return res.status(400).json({
         success: false,
         message: "Validation failed",
-        errors: error.details.map((detail) => detail.message)
+        error: {
+          code: "VALIDATION_ERROR",
+          details: error.details.map(
+            (detail) => detail.message
+          )
+        }
       });
     }
 

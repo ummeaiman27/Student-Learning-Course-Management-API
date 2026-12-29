@@ -2,12 +2,12 @@
   "name": "student-learning-course-management-api",
   "version": "1.0.0",
   "main": "index.js",
-
-"type": "module",
-  "scripts": {
-    "start": "node src/server.js",
-    "dev": "nodemon src/server.js"
-  },
+  "type": "module",
+ "scripts": {
+  "start": "node src/server.js",
+  "dev": "nodemon src/server.js",
+  "test": "node --test"
+},
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ummeaiman27/Student-Learning-Course-Management-API.git"
@@ -30,6 +30,7 @@
     "mongoose": "^9.13.2"
   },
   "devDependencies": {
-    "nodemon": "^3.1.14"
+    "nodemon": "^3.1.14",
+    "supertest": "^7.3.2"
   }
 }

@@ -13,6 +13,7 @@ A RESTful backend API for managing an online learning platform, built with **Nod
 - **Validation:** Joi
 - **Development Tool:** Nodemon
 - **API Testing:** Postman
+- **Automated Testing:** Node.js Test Runner and Supertest
 
 ## Features
 
@@ -77,25 +78,30 @@ A RESTful backend API for managing an online learning platform, built with **Nod
 ## Project Structure
 
 ```text
-src/
-├── config/
-├── controllers/
-├── middlewares/
-├── models/
-├── routes/
-├── seed/
-├── services/
-├── utils/
-├── validations/
-├── app.js
-└── server.js
-
-postman/
-README.md
-.env.example
-.gitignore
-package.json
-package-lock.json
+Student-Learning-Course-Management-API/
+│
+├── src/
+│   ├── config/
+│   ├── controllers/
+│   ├── middlewares/
+│   ├── models/
+│   ├── routes/
+│   ├── seed/
+│   ├── services/
+│   ├── utils/
+│   ├── validations/
+│   ├── app.js
+│   └── server.js
+│
+├── tests/
+│   └── app.test.js
+│
+├── postman/
+├── README.md
+├── .env.example
+├── .gitignore
+├── package.json
+└── package-lock.json
 ```
 
 ## Database Models
@@ -195,35 +201,92 @@ Expected response:
 
 ## API Endpoints
 
-The following table lists the main API endpoints.
+Base URL: `http://localhost:5000`
 
-| Module | Method | Endpoint |
+All protected endpoints require a valid JWT access token.
+
+### Authentication
+
+| Method | Endpoint | Description |
 |---|---|---|
-| Register | POST | `/api/auth/register` |
-| Login | POST | `/api/auth/login` |
-| User Profile | GET | `/api/users/profile` |
-| Courses | GET | `/api/courses` |
-| Create Course | POST | `/api/courses` |
-| Course Details | GET | `/api/courses/:id` |
-| Update Course | PATCH | `/api/courses/:id` |
-| Delete Course | DELETE | `/api/courses/:id` |
-| Enroll | POST | `/api/courses/:id/enroll` |
-| My Courses | GET | `/api/enrollments/my-courses` |
-| Create Lesson | POST | `/api/courses/:courseId/lessons` |
-| Get Lessons | GET | `/api/courses/:courseId/lessons` |
-| Create Course Assignment | POST | `/api/courses/:id/assignments` |
-| Get Course Assignments | GET | `/api/courses/:id/assignments` |
-| Create Assignment | POST | `/api/assignments` |
-| Get Assignments by Course | GET | `/api/assignments/course/:courseId` |
-| Submit Assignment | POST | `/api/submissions` |
-| My Results | GET | `/api/submissions/my-results` |
-| Review Submission | PATCH | `/api/submissions/:id/review` |
-| My Progress | GET | `/api/progress/my` |
-| Course Progress | GET | `/api/progress/:courseId` |
-| Complete Lesson | PATCH | `/api/progress/:courseId/lessons/:lessonId/complete` |
-| Admin Dashboard | GET | `/api/admin/dashboard` |
+| POST | `/api/auth/register` | Register a new user |
+| POST | `/api/auth/login` | Login user |
+| GET | `/api/auth/me` | Get logged-in user details |
 
-**Note:** Protected endpoints require a valid JWT access token. Available operations depend on the authenticated user's role and resource ownership.
+### Users
+
+| Method | Endpoint | Access |
+|---|---|---|
+| GET | `/api/users/profile` | Authenticated users |
+| PATCH | `/api/users/profile` | Authenticated users |
+| GET | `/api/users/my-courses` | Student |
+| GET | `/api/users/my-results` | Student |
+| POST | `/api/users` | Admin |
+| GET | `/api/users` | Admin |
+| GET | `/api/users/:id` | Admin |
+| PATCH | `/api/users/:id` | Admin |
+| DELETE | `/api/users/:id` | Admin |
+
+### Courses
+
+| Method | Endpoint | Access |
+|---|---|---|
+| POST | `/api/courses` | Instructor |
+| GET | `/api/courses` | Authenticated users |
+| GET | `/api/courses/:id` | Authenticated users |
+| PATCH | `/api/courses/:id` | Instructor |
+| DELETE | `/api/courses/:id` | Instructor |
+| POST | `/api/courses/:id/enroll` | Student |
+
+### Lessons
+
+| Method | Endpoint | Access |
+|---|---|---|
+| POST | `/api/courses/:courseId/lessons` | Instructor |
+| GET | `/api/courses/:courseId/lessons` | Authenticated users |
+
+### Enrollments
+
+| Method | Endpoint | Access |
+|---|---|---|
+| GET | `/api/enrollments/my-courses` | Student |
+
+### Assignments
+
+| Method | Endpoint | Access |
+|---|---|---|
+| POST | `/api/assignments` | Instructor |
+| GET | `/api/assignments/:id` | Authenticated users |
+| GET | `/api/assignments/course/:courseId` | Authenticated users |
+| POST | `/api/assignments/:id/submissions` | Student |
+| GET | `/api/assignments/:id/submissions` | Instructor |
+| POST | `/api/courses/:id/assignments` | Instructor |
+| GET | `/api/courses/:id/assignments` | Authenticated users |
+
+### Submissions
+
+| Method | Endpoint | Access |
+|---|---|---|
+| POST | `/api/submissions` | Student |
+| GET | `/api/submissions/assignment/:assignmentId` | Instructor |
+| GET | `/api/submissions/my-results` | Student |
+| PATCH | `/api/submissions/:id/review` | Instructor |
+
+### Progress
+
+| Method | Endpoint | Access |
+|---|---|---|
+| GET | `/api/progress/my` | Student |
+| GET | `/api/progress/:courseId` | Student |
+| PATCH | `/api/progress/:courseId/lessons/:lessonId/complete` | Student |
+
+### Admin
+
+| Method | Endpoint | Access |
+|---|---|---|
+| GET | `/api/admin/dashboard` | Admin |
+
+**Note:** Authenticated users must provide a valid JWT token. Role-specific endpoints require the appropriate user role. Resource ownership and enrollment restrictions may also apply.
 
 ## Authentication
 
@@ -295,11 +358,13 @@ Common error scenarios include:
 
 ## Testing
 
-API endpoints are tested using **Postman**.
+### Manual API Testing
+
+API endpoints can be tested using **Postman**.
 
 The Postman collection and environment files are available in the `postman/` directory.
 
-Testing covers:
+Manual testing covers scenarios such as:
 
 - User registration and login
 - Authentication and authorization
@@ -317,6 +382,18 @@ Testing covers:
 - Invalid ObjectId
 - Instructor course ownership validation
 - Course deletion dependency checks
+
+### Automated Testing
+
+The project uses the built-in Node.js Test Runner and Supertest for automated API testing.
+
+Run automated tests using:
+
+```bash
+npm test
+```
+
+Automated test cases are maintained in the `tests/` directory.
 
 ## GitHub Repository
 

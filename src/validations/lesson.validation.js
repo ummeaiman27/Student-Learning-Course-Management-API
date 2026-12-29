@@ -1,9 +1,20 @@
+
 import Joi from "joi";
 
 export const createLessonValidation = Joi.object({
-  title: Joi.string().min(3).max(100).required(),
+  title: Joi.string()
+    .trim()
+    .min(3)
+    .max(100)
+    .required(),
 
-  content: Joi.string().min(5).required(),
+  content: Joi.string()
+    .trim()
+    .min(5)
+    .required(),
 
-  position: Joi.number().integer().min(1).required()
-}); 
+  position: Joi.number()
+    .integer()
+    .min(1)
+    .required()
+});

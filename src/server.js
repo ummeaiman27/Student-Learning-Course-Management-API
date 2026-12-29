@@ -4,9 +4,6 @@ dotenv.config();
 
 import app from "./app.js";
 import connectDB from "./config/db.js";
-import { errorHandler } from "./middlewares/error.middleware.js";
-
-app.use(errorHandler);
 
 const PORT = process.env.PORT || 5000;
 
